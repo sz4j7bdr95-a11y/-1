@@ -1,0 +1,32 @@
+name: Package Mandarinkit project
+on:
+  push:
+    branches: [main]
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project files
+        run: |
+          python - <<'PY'
+          import json, re, pathlib, subprocess, tempfile
+          for name in ['index.html','analysis-questionnaire.html','account.html']:
+              text = pathlib.Path(name).read_text(encoding='utf-8')
+              scripts = re.findall(r'<script\\b[^>]*>([\\s\\S]*?)</script>', text, re.I)
+              for i, script in enumerate(scripts):
+                  p = pathlib.Path(tempfile.gettempdir()) / f'{name}.{i}.js'
+                  p.write_text(script, encoding='utf-8')
+                  subprocess.run(['node','--check',str(p)],check=True)
+              assert 'localStorage' not in text and 'sessionStorage' not in text, name
+          data=json.loads(pathlib.Path('indicators.json').read_text(encoding='utf-8'))
+          assert len(data.get('indicators',[])) == 20
+          print('HTML scripts and indicators.json validated')
+          PY
+      - name: Build ZIP
+        run: zip -j laboratory-blood-mandarinkit.zip index.html analysis-questionnaire.html account.html indicators.json README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laboratory-blood-mandarinkit
+          path: laboratory-blood-mandarinkit.zip
+          if-no-files-found: error
