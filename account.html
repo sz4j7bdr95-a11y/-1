@@ -140,11 +140,18 @@ function getRange(ind,patient,entry){
  });
  return ranges.length===1?ranges[0]:null;
 }
+function toCanonical(value,from,ind){
+ if(!ind||!ind.canonical_unit)return null;
+ if(unitCompatible(from,ind.canonical_unit))return Number(value);
+ const conversion=(ind.conversions||[]).find(c=>normUnit(c.from)===normUnit(from)&&normUnit(c.to)===normUnit(ind.canonical_unit));
+ return conversion?Number(value)*Number(conversion.factor)+Number(conversion.offset):null;
+}
 function classify(value,range,entry,ind){
  if(!range||!Number.isFinite(Number(range.lower))||!Number.isFinite(Number(range.upper)))return {key:'unknown',label:'Нет референса'};
- if(!unitCompatible(entry.unit,ind.canonical_unit))return {key:'unknown',label:'Проверьте единицы'};
- if(value<Number(range.lower))return {key:'low',label:'Ниже ориентира'};
- if(value>Number(range.upper))return {key:'high',label:'Выше ориентира'};
+ const comparable=toCanonical(value,entry.unit,ind);
+ if(comparable===null)return {key:'unknown',label:'Проверьте единицы'};
+ if(comparable<Number(range.lower))return {key:'low',label:'Ниже ориентира'};
+ if(comparable>Number(range.upper))return {key:'high',label:'Выше ориентира'};
  return {key:'normal',label:'В пределах ориентира'};
 }
 function renderProfile(){
@@ -162,8 +169,9 @@ function buildCard(entry){
  const status=classify(value,range,entry,ind);
  let scale='';
  if(range&&status.key!=='unknown'){
+  const canonicalValue=toCanonical(value,entry.unit,ind);
   const lo=Number(range.lower),hi=Number(range.upper),span=Math.max(hi-lo,Math.abs(hi)*.08,1),min=lo-span*.5,max=hi+span*.5;
-  const left=(lo-min)/(max-min)*100,width=(hi-lo)/(max-min)*100,pos=Math.max(0,Math.min(100,(value-min)/(max-min)*100));
+  const left=(lo-min)/(max-min)*100,width=(hi-lo)/(max-min)*100,pos=Math.max(0,Math.min(100,(canonicalValue-min)/(max-min)*100));
   scale='<div class="range-track"><span class="range-normal" style="left:'+left+'%;width:'+width+'%"></span><span class="range-marker '+(status.key==='low'?'low':status.key==='high'?'high':'')+'" style="left:'+pos+'%"></span></div><div class="range-labels"><span>'+lo+'</span><span>Референсный интервал</span><span>'+hi+'</span></div>';
  }
  const rangeText=range&&status.key!=='unknown'?'Ориентир: '+range.lower+'–'+range.upper+' '+escapeHtml(entry.unit||ind?.canonical_unit||''):'Для сравнения нужен референс лаборатории и совместимые единицы';
