@@ -998,3 +998,21 @@
             "Относительное снижение возможно из-за увеличения доли других фракций"
           ],
           "less_likely": [
+          ],
+          "increase": {
+            "more_likely": [],
+            "less_likely": []
+          }
+        }
+      },
+      "recommended_specialists": [
+        {
+          "specialty": "Терапевт",
+          "priority": "primary",
+          "when": "Оценка вместе с абсолютным количеством моноцитов и общим WBC"
+        }
+      ],
+      "conversions": []
+    }
+  ]
+}
