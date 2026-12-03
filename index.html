@@ -176,7 +176,7 @@
         <span class="logo-mark">＋</span><span>Лаборатория 1</span>
       </a>
       <nav class="nav-actions" aria-label="Основная навигация">
-        <a class="btn btn-outline" href="#account">Личный кабинет</a>
+        <a class="btn btn-outline" href="account.html">Личный кабинет</a>
         <a class="btn btn-primary" href="#analysis">Проверить анализы <span aria-hidden="true">→</span></a>
       </nav>
     </div>
@@ -210,7 +210,9 @@
               <h3 class="panel-title">Анкета анализа</h3>
               <span class="tag">Отдельный модуль</span>
             </div>
-            <div class="empty-workspace">Здесь будет подключён отдельный файл с анкетой анализа</div>
+            <iframe src="analysis-questionnaire.html" title="Анкета анализа"
+              style="display:block;width:100%;height:760px;border:0;border-radius:14px;background:#fff"
+              loading="lazy"></iframe>
           </section>
           <section class="upload-card">
             <h3>Загрузите результаты</h3>
@@ -224,6 +226,8 @@
             <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden>
             <div class="file-name" id="fileName" aria-live="polite">Файл не выбран</div>
             <button class="btn btn-primary" id="uploadButton" type="button">Выбрать файл</button>
+            <button class="btn btn-outline" id="sendFileButton" type="button" disabled>Отправить файл на обработку</button>
+            <p id="uploadStatus" role="status" style="margin:10px 0 0;color:#64748b;font-size:13px"></p>
           </section>
         </div>
       </div>
@@ -306,7 +310,7 @@
     </section>
   </main>
 
-  <footer id="account">
+  <footer id="footer">
     <div class="container">
       <div class="footer-main">
         <div class="footer-about">
@@ -359,8 +363,36 @@
       fileName.textContent = 'Выбран файл: ' + file.name;
     }
 
-    input.addEventListener('change', () => showFile(input.files[0]));
+    const sendFileButton = document.getElementById('sendFileButton');
+    const uploadStatus = document.getElementById('uploadStatus');
+    let selectedFile = null;
+
+    input.addEventListener('change', () => {
+      selectedFile = input.files[0] || null;
+      showFile(selectedFile);
+      sendFileButton.disabled = !selectedFile || !fileName.textContent.startsWith('Выбран файл:');
+    });
     uploadButton.addEventListener('click', () => input.click());
+
+    sendFileButton.addEventListener('click', () => {
+      if (!selectedFile) return;
+      const record = {
+        id: 'demo-' + Date.now(),
+        createdAt: new Date().toISOString(),
+        source: 'ocr_upload',
+        fileName: selectedFile.name,
+        status: 'processing_demo',
+        patient: JSON.parse(localStorage.getItem('lab1_profile') || '{}'),
+        indicators: [],
+        summary: 'Файл принят в демонстрационном сценарии. OCR и медицинская интерпретация пока не подключены.'
+      };
+      const records = JSON.parse(localStorage.getItem('lab1_analyses') || '[]');
+      records.unshift(record);
+      localStorage.setItem('lab1_analyses', JSON.stringify(records));
+      uploadStatus.textContent = 'Файл принят. Подготавливаем личный кабинет…';
+      sendFileButton.disabled = true;
+      setTimeout(() => { window.location.href = 'account.html?analysis=' + encodeURIComponent(record.id); }, 1400);
+    });
     ['dragenter', 'dragover'].forEach(eventName => dropZone.addEventListener(eventName, event => {
       event.preventDefault();
       dropZone.classList.add('dragover');
@@ -373,7 +405,9 @@
       const file = event.dataTransfer.files[0];
       if (!file) return;
       try { input.files = event.dataTransfer.files; } catch (_) {}
+      selectedFile = file;
       showFile(file);
+      sendFileButton.disabled = !fileName.textContent.startsWith('Выбран файл:');
     });
   </script>
 </body>
