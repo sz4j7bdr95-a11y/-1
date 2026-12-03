@@ -363,6 +363,12 @@
       fileName.textContent = 'Выбран файл: ' + file.name;
     }
 
+
+/* Хранилище для sandbox Mandarinkit. Не использует Web Storage API. */
+const LAB1_STATE_PREFIX='LAB1_STATE_V1:';
+function lab1ReadState(){try{const raw=String(window.name||'');if(!raw.startsWith(LAB1_STATE_PREFIX))return {profile:{},analyses:[]};const parsed=JSON.parse(raw.slice(LAB1_STATE_PREFIX.length));return {profile:parsed.profile&&typeof parsed.profile==='object'?parsed.profile:{},analyses:Array.isArray(parsed.analyses)?parsed.analyses:[]};}catch(_){return {profile:{},analyses:[]};}}
+function lab1WriteState(state){const safe={profile:state.profile&&typeof state.profile==='object'?state.profile:{},analyses:Array.isArray(state.analyses)?state.analyses:[]};window.name=LAB1_STATE_PREFIX+JSON.stringify(safe);return lab1ReadState();}
+
     const sendFileButton = document.getElementById('sendFileButton');
     const uploadStatus = document.getElementById('uploadStatus');
     let selectedFile = null;
@@ -382,13 +388,13 @@
         source: 'ocr_upload',
         fileName: selectedFile.name,
         status: 'processing_demo',
-        patient: JSON.parse(localStorage.getItem('lab1_profile') || '{}'),
+        patient: lab1ReadState().profile,
         indicators: [],
         summary: 'Файл принят в демонстрационном сценарии. OCR и медицинская интерпретация пока не подключены.'
       };
-      const records = JSON.parse(localStorage.getItem('lab1_analyses') || '[]');
-      records.unshift(record);
-      localStorage.setItem('lab1_analyses', JSON.stringify(records));
+      const state = lab1ReadState();
+      const records = [record, ...state.analyses.filter(item => item && item.id !== record.id)];
+      lab1WriteState({profile: state.profile, analyses: records});
       uploadStatus.textContent = 'Файл принят. Подготавливаем личный кабинет…';
       sendFileButton.disabled = true;
       setTimeout(() => { window.location.href = 'account.html?analysis=' + encodeURIComponent(record.id); }, 1400);
@@ -412,43 +418,14 @@
   </script>
 
 <script>
-/* Приём данных из анкеты внутри iframe: сохранение и переход выполняются главной страницей. */
-(function(){
- window.addEventListener('message',function(event){
-  const data=event.data;
-  if(!data||data.type!=='LAB1_SAVE_ANALYSIS'||!data.record||!data.record.id)return;
-  // Проверяем конкретный iframe-источник, а не origin:
-  // учебная платформа может показывать главную страницу и анкету с разных origin.
-  const questionnaireFrame=document.getElementById('questionnaireFrame');
-  if(!questionnaireFrame || event.source!==questionnaireFrame.contentWindow)return;
-  let ok=false;
-  try{
-   const record=data.record;
-   const previousRaw=window.localStorage.getItem('lab1_analyses');
-   const previous=previousRaw?JSON.parse(previousRaw):[];
-   if(!Array.isArray(previous))throw new Error('Некорректная история анализов');
-   const withoutDuplicate=previous.filter(item=>item&&item.id!==record.id);
-   window.localStorage.setItem('lab1_profile',JSON.stringify(record.patient||{}));
-   window.localStorage.setItem('lab1_analyses',JSON.stringify([record,...withoutDuplicate]));
-   const saved=JSON.parse(window.localStorage.getItem('lab1_analyses')||'[]');
-   ok=Array.isArray(saved)&&saved.some(item=>item&&item.id===record.id);
-  }catch(error){
-   console.error('LAB1: ошибка сохранения анкеты',error);
-  }
-  try{
-   // Для обычного origin отвечаем ему же; для opaque origin ("null") используем *.
-   event.source.postMessage(
-    {type:'LAB1_SAVE_RESULT',id:data.record.id,ok:ok},
-    event.origin==='null'?'*':event.origin
-   );
-  }catch(error){console.error('LAB1: не удалось подтвердить сохранение',error);}
-  if(ok){
-   const destination='account.html?analysis='+encodeURIComponent(data.record.id);
-   // Короткая пауза позволяет iframe получить подтверждение.
-   setTimeout(function(){window.location.assign(destination);},250);
-  }
- });
-})();
+/* Приём анкеты: запись выполняется в window.name, Web Storage API не используется. */
+(function(){window.addEventListener('message',function(event){
+ const data=event.data;if(!data||data.type!=='LAB1_SAVE_ANALYSIS'||!data.record||!data.record.id)return;
+ const frame=document.getElementById('questionnaireFrame');if(!frame||event.source!==frame.contentWindow)return;
+ let ok=false;try{const state=lab1ReadState(),record=data.record;const records=[record,...state.analyses.filter(item=>item&&item.id!==record.id)];const saved=lab1WriteState({profile:record.patient||state.profile,analyses:records});ok=saved.analyses.some(item=>item&&item.id===record.id);}catch(error){console.error('LAB1: ошибка сохранения анкеты',error);}
+ try{event.source.postMessage({type:'LAB1_SAVE_RESULT',id:data.record.id,ok},'*');}catch(error){console.error('LAB1: не удалось подтвердить сохранение',error);}
+ if(ok)setTimeout(function(){window.location.assign('account.html?analysis='+encodeURIComponent(data.record.id));},250);
+});})();
 </script>
 
 </body>
