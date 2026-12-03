@@ -58,7 +58,7 @@ button{border:0;border-radius:11px;min-height:43px;padding:0 18px;font:700 13px 
 <section class="step" id="s2">
 <div class="card"><div class="category"><div><h2>Категория О — общий тестовый блок</h2><p>Ручной ввод значений из лабораторного бланка. Доступно 20 показателей ОАК.</p></div><span class="badge">ДЕМО</span></div>
 <div class="indicators" id="catalogIndicators"><p class="hint">Загружаем каталог показателей из indicators.json…</p></div><p class="hint">Заполните только те значения, которые указаны в вашем лабораторном бланке. Референсы конкретной лаборатории имеют приоритет.</p></div>
-<div class="error" id="err2">Проверьте заполнение полей.</div><div class="actions"><button class="secondary" type="button" id="back">← Назад</button><button class="primary" type="submit">Отправить анкету →</button></div>
+<div class="error" id="err2">Проверьте заполнение полей.</div><div class="actions"><button class="secondary" type="button" id="back">← Назад</button><button class="primary" type="button" id="submitForm">Отправить анкету →</button></div>
 </section>
 </form>
 </div>
@@ -109,8 +109,7 @@ document.getElementById('next').addEventListener('click',()=>{
  step(2);
 });
 document.getElementById('back').addEventListener('click',()=>step(1));
-form.addEventListener('submit',async e=>{
- e.preventDefault();
+document.getElementById('submitForm').addEventListener('click',async ()=>{
  const error=document.getElementById('err2');
  error.classList.remove('show');
  if(!indicatorCatalog.length){
