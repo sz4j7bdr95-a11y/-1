@@ -111,50 +111,66 @@ document.getElementById('next').addEventListener('click',()=>{
 document.getElementById('back').addEventListener('click',()=>step(1));
 form.addEventListener('submit',e=>{
  e.preventDefault();
- if(!indicatorCatalog.length){document.getElementById('err2').textContent='Каталог показателей ещё не загружен. Обновите страницу и попробуйте снова.';document.getElementById('err2').classList.add('show');return;}
- const fd = new FormData(form);
- const patient = {
-   name: String(fd.get('patientName') || '').trim(),
-   laboratory: String(fd.get('laboratory') || '').trim(),
-   age: Number(fd.get('age')),
-   sex: String(fd.get('sex') || ''),
-   cyclePhase: String(fd.get('cyclePhase') || ''),
-   fasting: String(fd.get('fasting') || '')
- };
- const values = Array.from(document.querySelectorAll('[data-indicator-value]')).map(input=>{
-   const card=input.closest('[data-indicator-card]');
-   const meta=indicatorCatalog.find(x=>x.id===card?.dataset.indicatorId);
-   const raw=input.value.trim();
-   return {
-     id:meta?.id||card?.dataset.indicatorId||'',
-     name:meta?.name||'',
-     latin:meta?.short_name_latin||'',
-     value:raw===''?null:Number(raw),
-     unit:card?.querySelector('[data-indicator-unit]')?.value||meta?.canonical_unit||''
-   };
+ const error=document.getElementById('err2');
+ error.classList.remove('show');
+ if(!indicatorCatalog.length){
+  error.textContent='Каталог показателей недоступен. Обновите страницу и попробуйте снова.';
+  error.classList.add('show'); return;
+ }
+ const values=Array.from(document.querySelectorAll('[data-indicator-value]')).map(input=>{
+  const card=input.closest('[data-indicator-card]');
+  const meta=indicatorCatalog.find(x=>x.id===card?.dataset.indicatorId);
+  const raw=input.value.trim();
+  return {id:meta?.id||card?.dataset.indicatorId||'',name:meta?.name||'',latin:meta?.short_name_latin||'',value:raw===''?null:Number(raw),unit:card?.querySelector('[data-indicator-unit]')?.value||meta?.canonical_unit||''};
  });
- localStorage.setItem('lab1_profile', JSON.stringify(patient));
- const records = JSON.parse(localStorage.getItem('lab1_analyses') || '[]');
- const record = {
-   id:'form-' + Date.now(),
-   createdAt:new Date().toISOString(),
-   source:'questionnaire',
-   status:'received_demo',
-   patient,
-   indicators:values,
-   summary:'Анкета получена. Автоматическая медицинская интерпретация ещё не подключена.'
+ const entered=values.filter(x=>x.value!==null);
+ if(!entered.length){
+  error.textContent='Введите хотя бы один показатель из лабораторного бланка.';
+  error.classList.add('show'); return;
+ }
+ if(entered.some(x=>!Number.isFinite(x.value))){
+  error.textContent='Проверьте значения показателей: используйте только числа.';
+  error.classList.add('show'); return;
+ }
+ const fd=new FormData(form);
+ const patient={
+  name:String(fd.get('patientName')||'').trim(),
+  laboratory:String(fd.get('laboratory')||'').trim(),
+  age:Number(fd.get('age')),
+  sex:String(fd.get('sex')||''),
+  cyclePhase:String(fd.get('cyclePhase')||''),
+  fasting:String(fd.get('fasting')||'')
  };
- records.unshift(record);
- localStorage.setItem('lab1_analyses', JSON.stringify(records));
- document.getElementById('formView').style.display='none';
- document.getElementById('thanks').classList.add('active');
- setTimeout(()=>{
-  document.getElementById('thanks').classList.remove('active');
-  document.getElementById('loading').classList.add('active');
+ const record={
+  id:'form-'+Date.now(),
+  createdAt:new Date().toISOString(),
+  source:'questionnaire',
+  status:'received_demo',
+  patient,
+  indicators:values,
+  summary:'Анкета получена. Автоматическая медицинская интерпретация ещё не подключена.'
+ };
+ try{
+  const previous=JSON.parse(localStorage.getItem('lab1_analyses')||'[]');
+  if(!Array.isArray(previous))throw new Error('Некорректный формат истории анализов');
+  localStorage.setItem('lab1_profile',JSON.stringify(patient));
+  localStorage.setItem('lab1_analyses',JSON.stringify([record,...previous]));
+  const saved=JSON.parse(localStorage.getItem('lab1_analyses')||'[]');
+  if(!saved.some(x=>x.id===record.id))throw new Error('Браузер не подтвердил сохранение записи');
+  document.getElementById('formView').style.display='none';
+  document.getElementById('thanks').classList.add('active');
+  document.querySelector('#thanks p').textContent='Сохранено '+entered.length+' показателей. Сейчас откроется личный кабинет.';
   setTimeout(()=>{
-   window.location.href = 'account.html?analysis=' + encodeURIComponent(record.id);
-  },5000);
- },1200);
+   try{
+    window.top.location.href='account.html?analysis='+encodeURIComponent(record.id);
+   }catch(_){
+    window.location.href='account.html?analysis='+encodeURIComponent(record.id);
+   }
+  },900);
+ }catch(err){
+  error.textContent='Не удалось сохранить анкету в браузере: '+(err?.message||'ошибка доступа к хранилищу')+'. Откройте проект через локальный веб-сервер или GitHub Pages и повторите отправку.';
+  error.classList.add('show');
+ }
 });
 </script>
 </body></html>
