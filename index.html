@@ -210,7 +210,7 @@
               <h3 class="panel-title">Анкета анализа</h3>
               <span class="tag">Отдельный модуль</span>
             </div>
-            <iframe src="analysis-questionnaire.html" title="Анкета анализа"
+            <iframe id="questionnaireFrame" src="analysis-questionnaire.html" title="Анкета анализа"
               style="display:block;width:100%;height:760px;border:0;border-radius:14px;background:#fff"
               loading="lazy"></iframe>
           </section>
@@ -417,8 +417,10 @@
  window.addEventListener('message',function(event){
   const data=event.data;
   if(!data||data.type!=='LAB1_SAVE_ANALYSIS'||!data.record||!data.record.id)return;
-  // Анкета загружается с того же сайта. Проверяем источник сообщения.
-  if(event.origin!==window.location.origin)return;
+  // Проверяем конкретный iframe-источник, а не origin:
+  // учебная платформа может показывать главную страницу и анкету с разных origin.
+  const questionnaireFrame=document.getElementById('questionnaireFrame');
+  if(!questionnaireFrame || event.source!==questionnaireFrame.contentWindow)return;
   let ok=false;
   try{
    const record=data.record;
@@ -434,7 +436,11 @@
    console.error('LAB1: ошибка сохранения анкеты',error);
   }
   try{
-   event.source.postMessage({type:'LAB1_SAVE_RESULT',id:data.record.id,ok:ok},event.origin);
+   // Для обычного origin отвечаем ему же; для opaque origin ("null") используем *.
+   event.source.postMessage(
+    {type:'LAB1_SAVE_RESULT',id:data.record.id,ok:ok},
+    event.origin==='null'?'*':event.origin
+   );
   }catch(error){console.error('LAB1: не удалось подтвердить сохранение',error);}
   if(ok){
    const destination='account.html?analysis='+encodeURIComponent(data.record.id);
