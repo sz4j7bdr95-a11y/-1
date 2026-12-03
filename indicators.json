@@ -6,7 +6,7 @@
   "status": "draft_for_medical_review",
   "clinical_safety": {
     "disclaimer": "Справочная информация не является диагнозом и не заменяет консультацию врача.",
-    "reference_ranges_policy": "Приведённые числовые интервалы для части взрослых показателей являются ориентировочными примерами. Приоритет имеют референсные интервалы лаборатории, выполнившей исследование.",
+    "reference_ranges_policy": "Все диапазоны в каталоге являются ориентировочными примерами для взрослых (18+), составленными по опубликованным справочным интервалам указанных медицинских и лабораторных источников. Они не являются универсальной нормой или диагностическим порогом. Приоритет всегда имеет референсный интервал, напечатанный в бланке конкретной лаборатории. Для детей, беременности и иных особых состояний необходимы отдельные интервалы.",
     "required_context": [
       "возраст",
       "пол",
@@ -53,8 +53,10 @@
           "age_max_years": null,
           "sex": "all",
           "lower": 4,
-          "upper": 9,
-          "source_type": "illustrative"
+          "upper": 10,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Общее количество лейкоцитов — клеток, участвующих в иммунной защите.",
@@ -117,18 +119,24 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "male",
-          "lower": 4.3,
-          "upper": 5.7,
-          "source_type": "illustrative"
+          "lower": 4.5,
+          "upper": 5.5,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         },
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "female",
           "lower": 3.8,
-          "upper": 5.1,
-          "source_type": "illustrative"
+          "upper": 4.8,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Количество эритроцитов — красных клеток, переносящих кислород.",
@@ -184,18 +192,24 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "male",
           "lower": 130,
           "upper": 170,
-          "source_type": "illustrative"
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         },
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "female",
           "lower": 120,
           "upper": 150,
-          "source_type": "illustrative"
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Белок эритроцитов, который связывает и переносит кислород.",
@@ -265,18 +279,24 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "male",
           "lower": 0.4,
           "upper": 0.5,
-          "source_type": "illustrative"
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         },
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "female",
           "lower": 0.36,
           "upper": 0.46,
-          "source_type": "illustrative"
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля объёма крови, приходящаяся на эритроциты.",
@@ -338,10 +358,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": 80,
-          "upper": 100,
-          "source_type": "illustrative"
+          "lower": 83,
+          "upper": 101,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Показывает средний размер эритроцитов; помогает классифицировать анемии.",
@@ -396,10 +419,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
           "lower": 27,
-          "upper": 33,
-          "source_type": "illustrative"
+          "upper": 32,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Средняя масса гемоглобина в одном эритроците.",
@@ -451,10 +477,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": 320,
-          "upper": 360,
-          "source_type": "illustrative"
+          "lower": 315,
+          "upper": 345,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Средняя концентрация гемоглобина внутри эритроцитов.",
@@ -513,10 +542,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": 11.5,
-          "upper": 14.5,
-          "source_type": "illustrative"
+          "lower": 11.6,
+          "upper": 14,
+          "source_type": "illustrative",
+          "source_name": "Eurofins Biomnis — Haematology Primary Sample Manual",
+          "source_url": "https://cdnmedia.eurofins.com/european-west/media/12160426/haematology-psm.pdf"
         }
       ],
       "description": "Отражает разброс эритроцитов по размеру (анизоцитоз).",
@@ -569,10 +601,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
           "lower": 150,
-          "upper": 400,
-          "source_type": "illustrative"
+          "upper": 410,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Клетки, участвующие в остановке кровотечения и образовании тромба.",
@@ -627,10 +662,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
           "lower": 7,
-          "upper": 12,
-          "source_type": "illustrative"
+          "upper": 9,
+          "source_type": "illustrative",
+          "source_name": "Cleveland Clinic — Complete Blood Count (CBC): What It Is & Normal Ranges",
+          "source_url": "https://my.clevelandclinic.org/health/diagnostics/4053-complete-blood-count"
         }
       ],
       "description": "Средний размер тромбоцитов; интерпретируется вместе с их количеством.",
@@ -680,11 +718,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 2,
+          "upper": 7,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Абсолютное количество нейтрофилов в единице объёма крови. Для оценки предпочтительнее процентного значения при изменении общего числа лейкоцитов.",
@@ -746,11 +786,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 40,
+          "upper": 80,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля нейтрофилов среди всех лейкоцитов. Процент необходимо оценивать вместе с абсолютным количеством и WBC.",
@@ -803,11 +845,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 1,
+          "upper": 3,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Абсолютное количество лимфоцитов в единице объёма крови. Для оценки предпочтительнее процентного значения при изменении общего числа лейкоцитов.",
@@ -866,11 +910,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 20,
+          "upper": 40,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля лимфоцитов среди всех лейкоцитов. Процент необходимо оценивать вместе с абсолютным количеством и WBC.",
@@ -922,11 +968,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 0.2,
+          "upper": 1,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Абсолютное количество моноцитов в единице объёма крови. Для оценки предпочтительнее процентного значения при изменении общего числа лейкоцитов.",
@@ -984,11 +1032,13 @@
         {
           "population": "Взрослые",
           "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Заполнить по референсам конкретной лаборатории"
+          "lower": 2,
+          "upper": 10,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля моноцитов среди всех лейкоцитов. Процент необходимо оценивать вместе с абсолютным количеством и WBC.",
@@ -1025,13 +1075,15 @@
       ],
       "reference_ranges": [
         {
-          "population": "По референсам лаборатории",
-          "age_min_years": 0,
+          "population": "Взрослые",
+          "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Использовать интервал из лабораторного бланка"
+          "lower": 0.02,
+          "upper": 0.5,
+          "source_type": "illustrative",
+          "source_name": "Eurofins Biomnis — Haematology Primary Sample Manual",
+          "source_url": "https://cdnmedia.eurofins.com/european-west/media/12160426/haematology-psm.pdf"
         }
       ],
       "description": "Абсолютное количество эозинофилов в единице объёма крови. Оценивается вместе с общим числом лейкоцитов и клиническими данными.",
@@ -1082,13 +1134,15 @@
       ],
       "reference_ranges": [
         {
-          "population": "По референсам лаборатории",
-          "age_min_years": 0,
+          "population": "Взрослые",
+          "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Использовать интервал из лабораторного бланка"
+          "lower": 1,
+          "upper": 6,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля эозинофилов среди всех лейкоцитов. Процент следует оценивать вместе с абсолютным количеством и WBC.",
@@ -1131,13 +1185,15 @@
       ],
       "reference_ranges": [
         {
-          "population": "По референсам лаборатории",
-          "age_min_years": 0,
+          "population": "Взрослые",
+          "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Использовать интервал из лабораторного бланка"
+          "lower": 0.02,
+          "upper": 0.1,
+          "source_type": "illustrative",
+          "source_name": "Eurofins Biomnis — Haematology Primary Sample Manual",
+          "source_url": "https://cdnmedia.eurofins.com/european-west/media/12160426/haematology-psm.pdf"
         }
       ],
       "description": "Абсолютное количество базофилов в единице объёма крови. Низкие значения часто имеют ограниченное самостоятельное значение.",
@@ -1191,13 +1247,15 @@
       ],
       "reference_ranges": [
         {
-          "population": "По референсам лаборатории",
-          "age_min_years": 0,
+          "population": "Взрослые",
+          "age_min_years": 18,
+          "age_max_years": null,
           "sex": "all",
-          "lower": null,
-          "upper": null,
-          "source_type": "laboratory_specific",
-          "note": "Использовать интервал из лабораторного бланка"
+          "lower": 0,
+          "upper": 2,
+          "source_type": "illustrative",
+          "source_name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+          "source_url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
         }
       ],
       "description": "Доля базофилов среди всех лейкоцитов. Процент следует оценивать вместе с абсолютным количеством и WBC.",
@@ -1225,6 +1283,20 @@
         }
       ],
       "conversions": []
+    }
+  ],
+  "reference_sources": [
+    {
+      "name": "University Hospitals Dorset NHS Foundation Trust — Adult FBC Reference Ranges",
+      "url": "https://www.uhd.nhs.uk/directory/name/187-services/joint-service/pathology/haematology-medical-pathology"
+    },
+    {
+      "name": "Eurofins Biomnis — Haematology Primary Sample Manual",
+      "url": "https://cdnmedia.eurofins.com/european-west/media/12160426/haematology-psm.pdf"
+    },
+    {
+      "name": "Cleveland Clinic — Complete Blood Count (CBC): What It Is & Normal Ranges",
+      "url": "https://my.clevelandclinic.org/health/diagnostics/4053-complete-blood-count"
     }
   ]
 }
