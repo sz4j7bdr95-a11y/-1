@@ -31,6 +31,31 @@ main{padding:34px 0 64px}.welcome{display:flex;justify-content:space-between;ali
 .footer-note{text-align:center;color:#8a989f;font-size:12px;margin-top:24px}
 @media(max-width:760px){.container{width:min(100% - 24px,1180px)}main{padding-top:24px}.welcome{align-items:flex-start;flex-direction:column}.grid,.stats{grid-template-columns:1fr 1fr}.chart-grid{grid-template-columns:1fr}.card{padding:17px}.tab{padding:11px 13px}.welcome h1{font-size:26px}}
 @media(max-width:440px){.grid,.stats{grid-template-columns:1fr}.back{display:none}.nav-right{gap:7px}}
+
+.indicator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.indicator-card{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff;min-width:0}
+.indicator-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.indicator-card h3{margin:0;font-size:15px}.indicator-latin{color:var(--muted);font-size:11px;font-weight:700}
+.indicator-value{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:9px 0 0}
+.indicator-unit{font-size:12px;color:var(--muted);font-weight:500}
+.range-track{height:10px;border-radius:20px;background:#eef2f3;position:relative;margin:22px 4px 8px;overflow:visible}
+.range-normal{position:absolute;top:0;bottom:0;background:#d8eee5;border-radius:20px}
+.range-marker{position:absolute;top:50%;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:var(--brand);box-shadow:0 0 0 1px #087f78;transform:translate(-50%,-50%)}
+.range-marker.low,.range-marker.high{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}
+.indicator-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--muted)}
+.status.low,.status.high{background:#fff0ee;color:#a33d39}.status.normal{background:#e8f6ef;color:#23754f}
+.ref-caption{font-size:10px;color:#8a989f;margin-top:8px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.summary-tile{border:1px solid var(--line);border-radius:13px;padding:14px}.summary-tile strong{display:block;font-size:23px}.summary-tile span{font-size:11px;color:var(--muted)}
+.cause-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cause-card{border:1px solid var(--line);border-radius:13px;padding:15px}.cause-card h3{font-size:14px;margin:0 0 7px}.cause-card p,.cause-card li{font-size:12px;color:var(--muted)}
+.cause-card ul{margin:7px 0 0;padding-left:18px}.cause-card .cause-tag{font-size:10px;font-weight:700;color:#946016;background:#fff3dd;border-radius:20px;padding:4px 8px;display:inline-block;margin-bottom:8px}
+.chart-controls{display:flex;gap:10px;align-items:center;margin:14px 0}.chart-controls label{font-size:12px;color:var(--muted)}
+.chart-controls select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:220px}
+.dynamic-chart{width:100%;height:auto;display:block;min-height:180px}.chart-grid{grid-template-columns:1fr}
+@media(max-width:760px){.indicator-grid,.cause-list{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.summary-grid{grid-template-columns:1fr}.chart-controls{align-items:flex-start;flex-direction:column}.chart-controls select{width:100%}}
 </style>
 </head>
 <body>
@@ -70,14 +95,10 @@ main{padding:34px 0 64px}.welcome{display:flex;justify-content:space-between;ali
 </div>
 <div class="subpanel active" id="values">
 <div class="notice" id="latestNotice">Пока отображается демонстрационная структура. После подключения обработки здесь появятся распознанные показатели.</div>
-<div class="table-wrap"><table><thead><tr><th>Показатель</th><th>Результат</th><th>Единицы</th><th>Статус</th></tr></thead><tbody id="indicatorRows">
-<tr><td>Гемоглобин (HGB)</td><td>—</td><td>г/л</td><td><span class="status">Нет данных</span></td></tr>
-<tr><td>Эритроциты (RBC)</td><td>—</td><td>×10¹²/л</td><td><span class="status">Нет данных</span></td></tr>
-<tr><td>Лейкоциты (WBC)</td><td>—</td><td>×10⁹/л</td><td><span class="status">Нет данных</span></td></tr>
-</tbody></table></div>
+<div id="indicatorCards" class="indicator-grid"><div class="empty"><strong>Загружаем справочник показателей</strong>Карточки появятся после загрузки каталога.</div></div>
 </div>
-<div class="subpanel" id="summary"><div class="empty"><strong>Сводка появится после обработки</strong>Здесь будет краткое резюме результатов и перечень показателей, требующих внимания.</div></div>
-<div class="subpanel" id="diagnosis"><div class="notice">Сервис не устанавливает диагноз. Медицинскую оценку результатов выполняет врач с учётом жалоб, осмотра и анамнеза.</div><div class="empty"><strong>Интерпретация пока не сформирована</strong>После подключения проверенного аналитического модуля здесь будут отображаться пояснения к отклонениям, без подмены врачебного диагноза.</div></div>
+<div class="subpanel" id="summary"><div id="summaryContent" class="empty"><strong>Сводка появится после загрузки анализа</strong>Здесь будут собраны показатели и их отклонения от доступных справочных интервалов.</div></div>
+<div class="subpanel" id="diagnosis"><div class="notice">Это не диагностика и не оценка вероятности заболевания. Ниже приводятся только возможные ассоциации из справочника для отдельных отклонений. Причину определяет врач с учётом клинической картины.</div><div id="causeContent" class="empty"><strong>Пока нет данных для пояснений</strong>Добавьте значения показателей.</div></div><div class="empty"><strong>Интерпретация пока не сформирована</strong>После подключения проверенного аналитического модуля здесь будут отображаться пояснения к отклонениям, без подмены врачебного диагноза.</div></div>
 <div class="subpanel" id="recommendations"><div class="empty"><strong>Рекомендации пока не сформированы</strong>Здесь будут отображаться следующие шаги и подходящие медицинские специалисты с объяснением причин направления.</div></div>
 </div>
 </section>
@@ -88,15 +109,9 @@ main{padding:34px 0 64px}.welcome{display:flex;justify-content:space-between;ali
 <div class="table-wrap"><table><thead><tr><th>Дата</th><th>Тип</th><th>Источник</th><th>Статус</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="5">История пока пуста</td></tr></tbody></table></div>
 </div>
 <div class="card"><h2>Динамика показателей</h2><p class="sub">Сравнение результатов по датам. Графики появятся по мере накопления анализов.</p>
-<div class="chart-grid">
-<div class="chart-card"><h3>Гемоглобин · HGB</h3><p>г/л · демонстрационный пример</p>
-<svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Пример динамики гемоглобина"><path d="M36 18V154H400" stroke="#dce5e8" fill="none"/><path d="M36 52H400M36 103H400" stroke="#edf1f2" fill="none"/><polyline class="chart-line" points="52,91 158,76 264,87 370,57"/><circle class="chart-dot" cx="52" cy="91" r="5"/><circle class="chart-dot" cx="158" cy="76" r="5"/><circle class="chart-dot" cx="264" cy="87" r="5"/><circle class="chart-dot" cx="370" cy="57" r="5"/><text class="chart-label" x="48" y="174">Янв</text><text class="chart-label" x="154" y="174">Мар</text><text class="chart-label" x="260" y="174">Май</text><text class="chart-label" x="366" y="174">Июл</text></svg>
-</div>
-<div class="chart-card"><h3>Лейкоциты · WBC</h3><p>×10⁹/л · демонстрационный пример</p>
-<svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Пример динамики лейкоцитов"><path d="M36 18V154H400" stroke="#dce5e8" fill="none"/><path d="M36 52H400M36 103H400" stroke="#edf1f2" fill="none"/><polyline class="chart-line" points="52,67 158,82 264,60 370,74"/><circle class="chart-dot" cx="52" cy="67" r="5"/><circle class="chart-dot" cx="158" cy="82" r="5"/><circle class="chart-dot" cx="264" cy="60" r="5"/><circle class="chart-dot" cx="370" cy="74" r="5"/><text class="chart-label" x="48" y="174">Янв</text><text class="chart-label" x="154" y="174">Мар</text><text class="chart-label" x="260" y="174">Май</text><text class="chart-label" x="366" y="174">Июл</text></svg>
-</div>
-</div>
-<p class="sub" style="margin:14px 0 0">Примечание: графики выше — только макет визуализации, не медицинские данные пользователя.</p>
+<div class="chart-controls"><label for="historyIndicator">Показатель для графика</label><select id="historyIndicator"><option value="">Загрузка каталога…</option></select></div>
+<div class="chart-card"><h3 id="historyChartTitle">Динамика показателя</h3><p id="historyChartMeta">График строится по сохранённым анализам с одинаковыми единицами измерения.</p><div id="historyChart" class="empty"><strong>Недостаточно данных</strong>Для графика нужны как минимум две записи с одним показателем.</div></div>
+<p class="sub" style="margin:14px 0 0">На графике отображаются только реальные значения, сохранённые в истории браузера. Разные единицы измерения не объединяются на одной оси.</p>
 </div>
 </section>
 <p class="footer-note">Лаборатория 1 · Информационный сервис. Не заменяет консультацию врача.</p>
@@ -106,9 +121,34 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const profile=read('lab1_profile',{});
 let analyses=read('lab1_analyses',[]);
 const $=id=>document.getElementById(id);
-const fmtDate=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'Дата не указана':new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'long',year:'numeric'}).format(d)};
+let catalog=null;
+const fmtDate=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'Дата не указана':new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'short',year:'numeric'}).format(d)};
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normUnit=u=>String(u||'').trim().toLowerCase().replaceAll('ё','е').replaceAll(' ','').replace('г/л','g/l').replace('г/дл','g/dl').replace('×','x').replace('х','x').replace('10¹²','10^12').replace('10⁹','10^9').replace('10³','10^3').replace('л','l').replace('мкл','µl');
+const unitCompatible=(a,b)=>{const x=normUnit(a),y=normUnit(b);return x===y||(x==='x10^12/l'&&y==='10^12/l')||(x==='x10^9/l'&&y==='10^9/l')||(x==='g/l'&&y==='g/l')};
+function getIndicator(entry){
+ if(!catalog||!entry)return null;
+ return catalog.indicators.find(x=>x.id===entry.id)||catalog.indicators.find(x=>x.short_name_latin&&x.short_name_latin.toLowerCase()===String(entry.latin||'').toLowerCase())||catalog.indicators.find(x=>x.short_name_latin&&x.short_name_latin.toLowerCase()===String(entry.short_name_latin||'').toLowerCase())||null;
+}
+function getRange(ind,patient,entry){
+ if(entry.referenceRange&&Number.isFinite(Number(entry.referenceRange.lower))&&Number.isFinite(Number(entry.referenceRange.upper)))return {...entry.referenceRange,source_type:'laboratory_specific'};
+ const age=Number(patient?.age);
+ const sex=String(patient?.sex||'').toLowerCase().startsWith('жен')?'female':String(patient?.sex||'').toLowerCase().startsWith('муж')?'male':'unknown';
+ const ranges=(ind?.reference_ranges||[]).filter(r=>{
+  const min=r.age_min_years??0,max=r.age_max_years??Infinity;
+  return (!Number.isFinite(age)||age>=min&&age<=(max??Infinity))&&(r.sex==='all'||r.sex===sex&&sex!=='unknown');
+ });
+ return ranges.length===1?ranges[0]:null;
+}
+function classify(value,range,entry,ind){
+ if(!range||!Number.isFinite(Number(range.lower))||!Number.isFinite(Number(range.upper)))return {key:'unknown',label:'Нет референса'};
+ if(!unitCompatible(entry.unit,ind.canonical_unit))return {key:'unknown',label:'Проверьте единицы'};
+ if(value<Number(range.lower))return {key:'low',label:'Ниже ориентира'};
+ if(value>Number(range.upper))return {key:'high',label:'Выше ориентира'};
+ return {key:'normal',label:'В пределах ориентира'};
+}
 function renderProfile(){
- $('pName').textContent=profile.name||'Не заполнено';$('pAge').textContent=profile.age?profile.age+' лет':'Не указан';
+ $('pName').textContent=profile.name||'Не заполнено';$('pAge').textContent=profile.age!==undefined&&profile.age!==''?profile.age+' лет':'Не указан';
  $('pSex').textContent=profile.sex||'Не указан';$('pLab').textContent=profile.laboratory||'Не указана';
  $('pCycle').textContent=profile.cyclePhase||'Не указана';$('pFasting').textContent=profile.fasting||'Не указана';
  $('avatar').textContent=(profile.name||'П').trim().charAt(0).toUpperCase();
@@ -117,28 +157,89 @@ function renderProfile(){
 function setTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.subtab));}));
+function buildCard(entry){
+ const value=Number(entry.value),ind=getIndicator(entry),range=getRange(ind,analyses[0]?.patient||profile,entry);
+ const status=classify(value,range,entry,ind);
+ let scale='';
+ if(range&&status.key!=='unknown'){
+  const lo=Number(range.lower),hi=Number(range.upper),span=Math.max(hi-lo,Math.abs(hi)*.08,1),min=lo-span*.5,max=hi+span*.5;
+  const left=(lo-min)/(max-min)*100,width=(hi-lo)/(max-min)*100,pos=Math.max(0,Math.min(100,(value-min)/(max-min)*100));
+  scale='<div class="range-track"><span class="range-normal" style="left:'+left+'%;width:'+width+'%"></span><span class="range-marker '+(status.key==='low'?'low':status.key==='high'?'high':'')+'" style="left:'+pos+'%"></span></div><div class="range-labels"><span>'+lo+'</span><span>Референсный интервал</span><span>'+hi+'</span></div>';
+ }
+ const rangeText=range&&status.key!=='unknown'?'Ориентир: '+range.lower+'–'+range.upper+' '+escapeHtml(entry.unit||ind?.canonical_unit||''):'Для сравнения нужен референс лаборатории и совместимые единицы';
+ const source=range?.source_type==='laboratory_specific'?'Референс из записи анализа':'Справочный ориентир каталога; не заменяет интервал лаборатории';
+ return '<article class="indicator-card"><div class="indicator-card-head"><div><h3>'+escapeHtml(ind?.name||entry.name||entry.id||'Показатель')+'</h3><div class="indicator-latin">'+escapeHtml(ind?.short_name_latin||entry.latin||'')+'</div></div><span class="status '+status.key+'">'+status.label+'</span></div><div class="indicator-value">'+escapeHtml(String(entry.value))+' <span class="indicator-unit">'+escapeHtml(entry.unit||ind?.canonical_unit||'')+'</span></div>'+scale+'<div class="indicator-foot"><span>'+escapeHtml(rangeText)+'</span></div><div class="ref-caption">'+escapeHtml(source)+(ind?.description?' · '+escapeHtml(ind.description):'')+'</div></article>';
+}
+function currentRows(){
+ const latest=analyses[0];return (latest?.indicators||[]).filter(x=>x.value!==null&&x.value!==undefined&&x.value!==''&&Number.isFinite(Number(x.value)));
+}
 function renderLatest(){
  const latest=analyses[0];
- if(!latest){$('latestTitle').textContent='Последний анализ';$('latestMeta').textContent='Пока нет загруженных анализов';$('latestSource').textContent='Ожидание данных';$('latestNotice').textContent='Заполните анкету или выберите файл анализа на главной странице — запись появится здесь.';$('indicatorRows').innerHTML='<tr><td colspan="4">Показатели пока не добавлены</td></tr>';return;}
+ if(!latest){$('latestTitle').textContent='Последний анализ';$('latestMeta').textContent='Пока нет загруженных анализов';$('latestSource').textContent='Ожидание данных';$('latestNotice').textContent='Заполните анкету или выберите файл анализа на главной странице — запись появится здесь.';$('indicatorCards').innerHTML='<div class="empty"><strong>Показатели пока не добавлены</strong>Добавьте анализ через анкету или загрузите лабораторный бланк.</div>';$('summaryContent').innerHTML='<div class="empty"><strong>Нет данных для сводки</strong>Сводка появится после добавления результатов.</div>';$('causeContent').innerHTML='<div class="empty"><strong>Нет данных для пояснений</strong>Возможные ассоциации будут показаны только для внесённых показателей.</div>';return;}
  $('latestTitle').textContent=latest.source==='ocr_upload'?'Анализ из загруженного файла':'Анализ по анкете';
  $('latestMeta').textContent=fmtDate(latest.createdAt)+' · '+(latest.patient?.laboratory||'Лаборатория не указана');
  $('latestSource').textContent=latest.source==='ocr_upload'?'Загрузка файла':'Анкета';
- const isDemo=latest.status==='received_demo'||latest.status==='processing_demo';
- $('latestNotice').textContent=isDemo?'Демонстрационный режим: запись сохранена в браузере. OCR, проверка референсных интервалов и медицинская интерпретация не подключены.':'Данные анализа';
- const rows=(latest.indicators||[]).filter(x=>x.value!==null&&x.value!==undefined&&x.value!=='');
- $('indicatorRows').innerHTML=rows.length?rows.map(x=>'<tr><td><strong>'+escapeHtml(x.name||x.id||'Показатель')+'</strong> <span style="color:#81919a">('+escapeHtml(x.latin||'')+')</span></td><td>'+escapeHtml(String(x.value))+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td><span class="status pending">Не оценён</span></td></tr>').join(''):'<tr><td colspan="4">В этой записи пока нет распознанных значений показателей</td></tr>';
+ const isDemo=String(latest.status||'').includes('demo');
+ $('latestNotice').textContent=isDemo?'Демонстрационный режим: запись сохранена в браузере. Распознавание файла и клинически валидированная интерпретация не подключены.':'Показаны значения из сохранённой записи. Сверяйте референсные интервалы с бланком вашей лаборатории.';
+ const rows=currentRows();
+ $('indicatorCards').innerHTML=rows.length?rows.map(buildCard).join(''):'<div class="empty"><strong>В этой записи нет числовых значений</strong>Добавьте показатели вручную или дождитесь подключения распознавания.</div>';
+ renderSummary(rows,latest);renderCauses(rows,latest);
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderSummary(rows,latest){
+ if(!rows.length){$('summaryContent').innerHTML='<div class="empty"><strong>Недостаточно данных</strong>В выбранной записи нет числовых значений.</div>';return;}
+ const evaluated=rows.map(e=>({e,ind:getIndicator(e),range:getRange(getIndicator(e),latest.patient||profile,e)})).map(x=>({...x,status:classify(Number(x.e.value),x.range,x.e,x.ind)}));
+ const low=evaluated.filter(x=>x.status.key==='low').length,high=evaluated.filter(x=>x.status.key==='high').length,normal=evaluated.filter(x=>x.status.key==='normal').length,unknown=evaluated.length-low-high-normal;
+ $('summaryContent').innerHTML='<div class="summary-grid"><div class="summary-tile"><strong>'+evaluated.length+'</strong><span>Показателей с данными</span></div><div class="summary-tile"><strong>'+ (low+high)+'</strong><span>За пределами ориентира</span></div><div class="summary-tile"><strong>'+unknown+'</strong><span>Без сопоставимого референса</span></div></div><p class="sub">Сводка по текущей записи: '+normal+' показателей в пределах справочного ориентира, '+low+' ниже и '+high+' выше. Это техническое сравнение с доступными интервалами, не медицинское заключение.</p><div class="cause-list">'+evaluated.map(x=>'<div class="cause-card"><h3>'+escapeHtml(x.ind?.name||x.e.name||x.e.latin||'Показатель')+'</h3><p>'+escapeHtml(String(x.e.value)+' '+(x.e.unit||''))+' · '+escapeHtml(x.status.label)+'</p></div>').join('')+'</div>';
+}
+function renderCauses(rows,latest){
+ const deviations=rows.map(e=>({e,ind:getIndicator(e)})).filter(x=>x.ind).map(x=>({...x,range:getRange(x.ind,latest.patient||profile,x.e)})).map(x=>({...x,status:classify(Number(x.e.value),x.range,x.e,x.ind)})).filter(x=>x.status.key==='low'||x.status.key==='high');
+ if(!deviations.length){$('causeContent').innerHTML='<div class="empty"><strong>Нет показателей с сопоставимыми отклонениями</strong>Если показатель выйдет за доступный справочный интервал, здесь появятся нейтральные пояснения из каталога. Отсутствие отклонений не исключает заболевание.</div>';return;}
+ $('causeContent').innerHTML='<div class="cause-list">'+deviations.map(x=>{
+  const direction=x.status.key==='low'?'decrease':'increase',causes=x.ind.possible_causes?.[direction]||{},more=causes.more_likely||[],less=causes.less_likely||[];
+  const items=[...more,...less].map(c=>'<li>'+escapeHtml(c)+'</li>').join('');
+  return '<article class="cause-card"><span class="cause-tag">Возможные ассоциации · не диагноз</span><h3>'+escapeHtml(x.ind.name)+' ('+escapeHtml(x.ind.short_name_latin)+')</h3><p>Значение '+escapeHtml(String(x.e.value))+' '+escapeHtml(x.e.unit||'')+' — '+escapeHtml(x.status.label.toLowerCase())+'.</p><p><strong>В справочнике указаны:</strong></p><ul>'+ (items||'<li>Нет справочных пояснений</li>')+'</ul></article>';
+ }).join('')+'</div>';
+}
 function renderHistory(){
  const filter=$('historyPeriod').value,now=Date.now();
- const list=analyses.filter(a=>filter==='all'||(filter==='year'&&now-new Date(a.createdAt).getTime()<=365*86400000)||(filter==='month'&&now-new Date(a.createdAt).getTime()<=31*86400000));
+ const list=analyses.filter(a=>{const t=new Date(a.createdAt).getTime();if(!Number.isFinite(t))return filter==='all';return filter==='all'||(filter==='year'&&now-t<=365*86400000&&t<=now)||(filter==='month'&&now-t<=31*86400000&&t<=now)});
  $('historyCount').textContent=list.length+' '+(list.length===1?'анализ':list.length>=2&&list.length<=4?'анализа':'анализов');
- $('historyRows').innerHTML=list.length?list.map(a=>'<tr><td>'+fmtDate(a.createdAt)+'</td><td>'+(a.source==='ocr_upload'?'Загруженный файл':'Анкета')+'</td><td>'+escapeHtml(a.fileName||'Ввод показателей')+'</td><td><span class="status pending">Ожидает обработки</span></td><td><button class="link" data-open="'+escapeHtml(a.id)+'">Открыть →</button></td></tr>').join(''):'<tr><td colspan="5">За выбранный период анализов нет</td></tr>';
- document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const found=analyses.find(a=>a.id===b.dataset.open);if(!found)return;const reordered=[found,...analyses.filter(a=>a.id!==found.id)];analyses=reordered;setTab('latest');renderLatest();}));
+ $('historyRows').innerHTML=list.length?list.map(a=>'<tr><td>'+fmtDate(a.createdAt)+'</td><td>'+(a.source==='ocr_upload'?'Загруженный файл':'Анкета')+'</td><td>'+escapeHtml(a.fileName||'Ввод показателей')+'</td><td><span class="status pending">'+(String(a.status||'').includes('demo')?'Демо-запись':'Сохранено')+'</span></td><td><button class="link" data-open="'+escapeHtml(a.id)+'">Открыть →</button></td></tr>').join(''):'<tr><td colspan="5">За выбранный период анализов нет</td></tr>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const found=analyses.find(a=>String(a.id)===b.dataset.open);if(!found)return;analyses=[found,...analyses.filter(a=>a!==found)];renderLatest();setTab('latest');}));
+ renderHistoryChartOptions();
+}
+function renderHistoryChartOptions(){
+ const select=$('historyIndicator');if(!select)return;
+ const seen=new Map();
+ analyses.forEach(a=>(a.indicators||[]).forEach(e=>{if(e.value!==null&&e.value!==''&&Number.isFinite(Number(e.value))){const ind=getIndicator(e),key=e.id||ind?.id||e.latin;if(key&&!seen.has(key))seen.set(key,{key,label:(ind?.name||e.name||key)+' · '+(ind?.short_name_latin||e.latin||''),unit:e.unit||ind?.canonical_unit||''});}}));
+ const old=select.value;select.innerHTML=[...seen.values()].map(x=>'<option value="'+escapeHtml(x.key)+'">'+escapeHtml(x.label)+'</option>').join('')||'<option value="">Нет показателей</option>';
+ if([...select.options].some(o=>o.value===old))select.value=old;
+ renderHistoryChart();
+}
+function renderHistoryChart(){
+ const select=$('historyIndicator'),key=select?.value,container=$('historyChart');if(!key){container.innerHTML='<div class="empty"><strong>Недостаточно данных</strong>Нет сохранённых числовых значений.</div>';return;}
+ const points=[];
+ analyses.slice().reverse().forEach(a=>(a.indicators||[]).forEach(e=>{const ind=getIndicator(e),id=e.id||ind?.id||e.latin;if(String(id)===String(key)&&Number.isFinite(Number(e.value)))points.push({date:a.createdAt,value:Number(e.value),unit:e.unit||ind?.canonical_unit||'',patient:a.patient||profile,entry:e,ind});}));
+ if(points.length<2){container.innerHTML='<div class="empty"><strong>Пока только '+points.length+' точка</strong>Для динамики нужны минимум два анализа с этим показателем.</div>';return;}
+ const unit=points[0].unit;if(points.some(p=>!unitCompatible(p.unit,unit))){container.innerHTML='<div class="empty"><strong>Нельзя сопоставить единицы</strong>Приведите значения к одной единице измерения в лабораторном бланке.</div>';return;}
+ const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),pad=Math.max((max-min)*.2,Math.abs(max)*.05,1),lo=min-pad,hi=max+pad;
+ const w=760,h=250,left=56,right=24,top=22,bottom=52,x=i=>left+i*(w-left-right)/(points.length-1),y=v=>top+(hi-v)*(h-top-bottom)/(hi-lo);
+ const poly=points.map((p,i)=>x(i)+','+y(p.value)).join(' ');
+ const dots=points.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.value)+'" r="5" fill="#087f78"><title>'+escapeHtml(fmtDate(p.date)+': '+p.value+' '+p.unit)+'</title></circle>').join('');
+ const labels=points.map((p,i)=>'<text x="'+x(i)+'" y="'+(h-18)+'" text-anchor="middle" fill="#82919a" font-size="11">'+escapeHtml(fmtDate(p.date))+'</text>').join('');
+ const grid=[0,1,2,3].map(i=>{const yy=top+i*(h-top-bottom)/3,v=hi-i*(hi-lo)/3;return '<line x1="'+left+'" y1="'+yy+'" x2="'+(w-right)+'" y2="'+yy+'" stroke="#edf1f2"/><text x="8" y="'+(yy+4)+'" fill="#82919a" font-size="11">'+v.toFixed(1)+'</text>';}).join('');
+ container.innerHTML='<svg class="dynamic-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Динамика выбранного показателя"><path d="M'+left+' '+top+'V'+(h-bottom)+'H'+(w-right)+'" stroke="#dce5e8" fill="none"/>'+grid+'<polyline points="'+poly+'" fill="none" stroke="#087f78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
+ $('historyChartTitle').textContent=(points[0].ind?.name||points[0].entry.name||key)+' · '+(points[0].ind?.short_name_latin||points[0].entry.latin||'');
+ $('historyChartMeta').textContent='Фактические записи · '+unit+' · '+points.length+' измерений';
 }
 $('historyPeriod').addEventListener('change',renderHistory);
-renderProfile();renderLatest();renderHistory();
-const params=new URLSearchParams(location.search);
-if(params.has('analysis'))setTab('latest');
+$('historyIndicator').addEventListener('change',renderHistoryChart);
+async function loadCatalog(){
+ try{const response=await fetch('indicators.json',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.indicators))throw new Error('Некорректная структура каталога');catalog=data;}
+ catch(error){catalog={indicators:[]};$('latestNotice').textContent='Не удалось загрузить indicators.json. Показаны названия из сохранённых записей; справочные интервалы недоступны.';}
+ renderLatest();renderHistoryChartOptions();
+}
+renderProfile();renderHistory();loadCatalog();
+const params=new URLSearchParams(location.search);if(params.has('analysis'))setTab('latest');
 </script>
 </body></html>
