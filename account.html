@@ -131,7 +131,7 @@ function getIndicator(entry){
  return catalog.indicators.find(x=>x.id===entry.id)||catalog.indicators.find(x=>x.short_name_latin&&x.short_name_latin.toLowerCase()===String(entry.latin||'').toLowerCase())||catalog.indicators.find(x=>x.short_name_latin&&x.short_name_latin.toLowerCase()===String(entry.short_name_latin||'').toLowerCase())||null;
 }
 function getRange(ind,patient,entry){
- if(entry.referenceRange&&Number.isFinite(Number(entry.referenceRange.lower))&&Number.isFinite(Number(entry.referenceRange.upper)))return {...entry.referenceRange,source_type:'laboratory_specific'};
+ if(entry.referenceRange&&Number.isFinite(Number(entry.referenceRange.lower))&&Number.isFinite(Number(entry.referenceRange.upper)))return {...entry.referenceRange,unit:entry.referenceRange.unit||entry.unit,source_type:'laboratory_specific'};
  const age=Number(patient?.age);
  const sex=String(patient?.sex||'').toLowerCase().startsWith('жен')?'female':String(patient?.sex||'').toLowerCase().startsWith('муж')?'male':'unknown';
  const ranges=(ind?.reference_ranges||[]).filter(r=>{
@@ -174,7 +174,7 @@ function buildCard(entry){
   const left=(lo-min)/(max-min)*100,width=(hi-lo)/(max-min)*100,pos=Math.max(0,Math.min(100,(canonicalValue-min)/(max-min)*100));
   scale='<div class="range-track"><span class="range-normal" style="left:'+left+'%;width:'+width+'%"></span><span class="range-marker '+(status.key==='low'?'low':status.key==='high'?'high':'')+'" style="left:'+pos+'%"></span></div><div class="range-labels"><span>'+lo+'</span><span>Референсный интервал</span><span>'+hi+'</span></div>';
  }
- const rangeText=range&&status.key!=='unknown'?'Ориентир: '+range.lower+'–'+range.upper+' '+escapeHtml(entry.unit||ind?.canonical_unit||''):'Для сравнения нужен референс лаборатории и совместимые единицы';
+ const rangeText=range&&status.key!=='unknown'?'Ориентир: '+range.lower+'–'+range.upper+' '+escapeHtml(range.unit||ind?.canonical_unit||entry.unit||''):'Для сравнения нужен референс лаборатории и совместимые единицы';
  const source=range?.source_type==='laboratory_specific'?'Референс из записи анализа':'Справочный ориентир каталога; не заменяет интервал лаборатории';
  return '<article class="indicator-card"><div class="indicator-card-head"><div><h3>'+escapeHtml(ind?.name||entry.name||entry.id||'Показатель')+'</h3><div class="indicator-latin">'+escapeHtml(ind?.short_name_latin||entry.latin||'')+'</div></div><span class="status '+status.key+'">'+status.label+'</span></div><div class="indicator-value">'+escapeHtml(String(entry.value))+' <span class="indicator-unit">'+escapeHtml(entry.unit||ind?.canonical_unit||'')+'</span></div>'+scale+'<div class="indicator-foot"><span>'+escapeHtml(rangeText)+'</span></div><div class="ref-caption">'+escapeHtml(source)+(ind?.description?' · '+escapeHtml(ind.description):'')+'</div></article>';
 }
