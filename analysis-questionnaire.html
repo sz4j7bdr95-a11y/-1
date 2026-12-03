@@ -163,21 +163,7 @@ document.getElementById('submitForm').addEventListener('click',async ()=>{
    });
    if(accepted){showSuccess();return;}
   }
-  // Резервный путь для открытия анкеты отдельно от главной страницы.
-  const storage=window.localStorage;
-  const previousRaw=storage.getItem('lab1_analyses');
-  const previous=previousRaw?JSON.parse(previousRaw):[];
-  if(!Array.isArray(previous))throw new Error('История анализов имеет неверный формат');
-  storage.setItem('lab1_profile',JSON.stringify(patient));
-  storage.setItem('lab1_analyses',JSON.stringify([record,...previous]));
-  const saved=JSON.parse(storage.getItem('lab1_analyses')||'[]');
-  if(!Array.isArray(saved)||!saved.some(x=>x.id===record.id))throw new Error('Браузер не подтвердил сохранение записи');
-  showSuccess();
-  const link=document.createElement('a');
-  link.href='account.html?analysis='+encodeURIComponent(record.id);
-  link.textContent='Перейти в личный кабинет';
-  link.style.cssText='display:inline-block;margin-top:18px;padding:13px 22px;border-radius:12px;background:#167c78;color:white;text-decoration:none;font-weight:700';
-  document.getElementById('thanks').appendChild(link);
+  throw new Error('Не получено подтверждение от главной страницы. Откройте анкету через главную страницу проекта и повторите отправку.');
  }catch(err){
   error.textContent='Не удалось сохранить анкету: '+(err?.message||'браузер ограничил доступ к хранилищу')+'. Обновите страницу и повторите отправку.';
   error.classList.add('show');
