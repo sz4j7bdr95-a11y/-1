@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет — Лаборатория 1</title>
+<style>
+:root{--ink:#172b3a;--muted:#718096;--brand:#087f78;--brand-dark:#066b65;--bg:#f4f7f8;--line:#e4eaed;--white:#fff;--soft:#e9f5f3;--amber:#a76513;--amber-bg:#fff5e7;--red:#bd4a4a;--green:#24845d;--shadow:0 12px 34px rgba(27,54,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.container{width:min(1180px,calc(100% - 40px));margin:auto}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:24px}
+.nav-right{display:flex;align-items:center;gap:12px}.back{color:var(--muted);font-size:14px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:800}
+main{padding:34px 0 64px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--brand);font-weight:800}.welcome h1{font-size:30px;line-height:1.2;margin:6px 0}.welcome p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;background:#eaf0f2;border-radius:14px;padding:6px;margin-bottom:22px}
+.tab{border:0;background:transparent;color:#60717d;border-radius:10px;padding:12px 18px;font-weight:700;white-space:nowrap;cursor:pointer}
+.tab.active{background:#fff;color:var(--brand);box-shadow:0 2px 8px #18394a12}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field strong{font-size:15px;overflow-wrap:anywhere}
+.action{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}.action:hover{background:var(--brand-dark)}.action.secondary{background:#eef5f4;color:var(--brand)}
+.latest-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.date-chip{background:#f0f5f6;color:#526773;border-radius:999px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.subtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0}.subtab{border:0;background:transparent;padding:10px 13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;font-weight:650}.subtab.active{color:var(--brand);border-color:var(--brand)}
+.subpanel{display:none}.subpanel.active{display:block}
+.notice{padding:13px 15px;border-radius:12px;background:var(--amber-bg);color:#80521c;font-size:13px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat{border:1px solid var(--line);border-radius:13px;padding:15px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;display:block;margin:3px 0}.status{font-size:11px;font-weight:750;border-radius:999px;padding:4px 8px;background:#eef2f4;color:#60717d}.status.pending{background:#fff3dd;color:#946016}.status.normal{background:#e8f6ef;color:#23754f}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#fbfcfc}td strong{font-weight:750}.link{color:var(--brand);font-weight:700;cursor:pointer;background:none;border:0;padding:0}
+.history-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.history-tools select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.chart-card h3{margin:0;font-size:15px}.chart-card p{color:var(--muted);font-size:12px;margin:3px 0 12px}.chart{width:100%;height:auto;display:block}.chart-label{font-size:10px;fill:#82919a}.chart-line{fill:none;stroke:#0b8b80;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot{fill:#0b8b80;stroke:#fff;stroke-width:2}
+.empty{padding:34px 20px;text-align:center;border:1px dashed #cbd7dc;border-radius:14px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:5px}
+.footer-note{text-align:center;color:#8a989f;font-size:12px;margin-top:24px}
+@media(max-width:760px){.container{width:min(100% - 24px,1180px)}main{padding-top:24px}.welcome{align-items:flex-start;flex-direction:column}.grid,.stats{grid-template-columns:1fr 1fr}.chart-grid{grid-template-columns:1fr}.card{padding:17px}.tab{padding:11px 13px}.welcome h1{font-size:26px}}
+@media(max-width:440px){.grid,.stats{grid-template-columns:1fr}.back{display:none}.nav-right{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="index.html"><span class="logo-mark">＋</span><span>Лаборатория 1</span></a>
+<div class="nav-right"><a class="back" href="index.html">← На главную</a><div class="avatar" id="avatar">П</div></div>
+</div></header>
+<main class="container">
+<div class="welcome"><div><div class="eyebrow">Пространство вашего здоровья</div><h1>Личный кабинет</h1><p id="welcomeText">Ваши данные, анализы и динамика показателей в одном месте.</p></div><a class="action" href="index.html#analysis">＋ Добавить анализ</a></div>
+<nav class="tabs" aria-label="Разделы личного кабинета">
+<button class="tab" data-tab="profile">Личные данные</button>
+<button class="tab active" data-tab="latest">Последний анализ</button>
+<button class="tab" data-tab="history">История</button>
+</nav>
+
+<section class="panel" id="profile">
+<div class="card"><h2>Личные данные</h2><p class="sub">Информация, которая помогает учитывать индивидуальные особенности при просмотре лабораторных показателей.</p>
+<div class="grid">
+<div class="field"><label>Имя</label><strong id="pName">Не заполнено</strong></div>
+<div class="field"><label>Возраст</label><strong id="pAge">Не указан</strong></div>
+<div class="field"><label>Пол</label><strong id="pSex">Не указан</strong></div>
+<div class="field"><label>Лаборатория</label><strong id="pLab">Не указана</strong></div>
+<div class="field"><label>Фаза цикла</label><strong id="pCycle">Не указана</strong></div>
+<div class="field"><label>Подготовка к анализу</label><strong id="pFasting">Не указана</strong></div>
+</div>
+<p class="sub" style="margin:16px 0 0">В демонстрационной версии данные профиля сохраняются только в локальном хранилище этого браузера.</p>
+</div></section>
+
+<section class="panel active" id="latest">
+<div class="card">
+<div class="latest-head"><div><h2 id="latestTitle">Последний анализ</h2><p class="sub" id="latestMeta">Пока нет загруженных анализов</p></div><span class="date-chip" id="latestSource">Ожидание данных</span></div>
+<div class="subtabs">
+<button class="subtab active" data-subtab="values">Показатели</button>
+<button class="subtab" data-subtab="summary">Сводка</button>
+<button class="subtab" data-subtab="diagnosis">Диагностика</button>
+<button class="subtab" data-subtab="recommendations">Рекомендации</button>
+</div>
+<div class="subpanel active" id="values">
+<div class="notice" id="latestNotice">Пока отображается демонстрационная структура. После подключения обработки здесь появятся распознанные показатели.</div>
+<div class="table-wrap"><table><thead><tr><th>Показатель</th><th>Результат</th><th>Единицы</th><th>Статус</th></tr></thead><tbody id="indicatorRows">
+<tr><td>Гемоглобин (HGB)</td><td>—</td><td>г/л</td><td><span class="status">Нет данных</span></td></tr>
+<tr><td>Эритроциты (RBC)</td><td>—</td><td>×10¹²/л</td><td><span class="status">Нет данных</span></td></tr>
+<tr><td>Лейкоциты (WBC)</td><td>—</td><td>×10⁹/л</td><td><span class="status">Нет данных</span></td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="summary"><div class="empty"><strong>Сводка появится после обработки</strong>Здесь будет краткое резюме результатов и перечень показателей, требующих внимания.</div></div>
+<div class="subpanel" id="diagnosis"><div class="notice">Сервис не устанавливает диагноз. Медицинскую оценку результатов выполняет врач с учётом жалоб, осмотра и анамнеза.</div><div class="empty"><strong>Интерпретация пока не сформирована</strong>После подключения проверенного аналитического модуля здесь будут отображаться пояснения к отклонениям, без подмены врачебного диагноза.</div></div>
+<div class="subpanel" id="recommendations"><div class="empty"><strong>Рекомендации пока не сформированы</strong>Здесь будут отображаться следующие шаги и подходящие медицинские специалисты с объяснением причин направления.</div></div>
+</div>
+</section>
+
+<section class="panel" id="history">
+<div class="card"><h2>История анализов</h2><p class="sub">Все отправленные анализы с возможностью открыть отдельную запись.</p>
+<div class="history-tools"><span class="sub" style="margin:0" id="historyCount">0 анализов</span><select id="historyPeriod" aria-label="Период истории"><option value="all">За всё время</option><option value="year">За год</option><option value="month">За месяц</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Дата</th><th>Тип</th><th>Источник</th><th>Статус</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="5">История пока пуста</td></tr></tbody></table></div>
+</div>
+<div class="card"><h2>Динамика показателей</h2><p class="sub">Сравнение результатов по датам. Графики появятся по мере накопления анализов.</p>
+<div class="chart-grid">
+<div class="chart-card"><h3>Гемоглобин · HGB</h3><p>г/л · демонстрационный пример</p>
+<svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Пример динамики гемоглобина"><path d="M36 18V154H400" stroke="#dce5e8" fill="none"/><path d="M36 52H400M36 103H400" stroke="#edf1f2" fill="none"/><polyline class="chart-line" points="52,91 158,76 264,87 370,57"/><circle class="chart-dot" cx="52" cy="91" r="5"/><circle class="chart-dot" cx="158" cy="76" r="5"/><circle class="chart-dot" cx="264" cy="87" r="5"/><circle class="chart-dot" cx="370" cy="57" r="5"/><text class="chart-label" x="48" y="174">Янв</text><text class="chart-label" x="154" y="174">Мар</text><text class="chart-label" x="260" y="174">Май</text><text class="chart-label" x="366" y="174">Июл</text></svg>
+</div>
+<div class="chart-card"><h3>Лейкоциты · WBC</h3><p>×10⁹/л · демонстрационный пример</p>
+<svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Пример динамики лейкоцитов"><path d="M36 18V154H400" stroke="#dce5e8" fill="none"/><path d="M36 52H400M36 103H400" stroke="#edf1f2" fill="none"/><polyline class="chart-line" points="52,67 158,82 264,60 370,74"/><circle class="chart-dot" cx="52" cy="67" r="5"/><circle class="chart-dot" cx="158" cy="82" r="5"/><circle class="chart-dot" cx="264" cy="60" r="5"/><circle class="chart-dot" cx="370" cy="74" r="5"/><text class="chart-label" x="48" y="174">Янв</text><text class="chart-label" x="154" y="174">Мар</text><text class="chart-label" x="260" y="174">Май</text><text class="chart-label" x="366" y="174">Июл</text></svg>
+</div>
+</div>
+<p class="sub" style="margin:14px 0 0">Примечание: графики выше — только макет визуализации, не медицинские данные пользователя.</p>
+</div>
+</section>
+<p class="footer-note">Лаборатория 1 · Информационный сервис. Не заменяет консультацию врача.</p>
+</main>
+<script>
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(_){return fallback}};
+const profile=read('lab1_profile',{});
+let analyses=read('lab1_analyses',[]);
+const $=id=>document.getElementById(id);
+const fmtDate=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'Дата не указана':new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'long',year:'numeric'}).format(d)};
+function renderProfile(){
+ $('pName').textContent=profile.name||'Не заполнено';$('pAge').textContent=profile.age?profile.age+' лет':'Не указан';
+ $('pSex').textContent=profile.sex||'Не указан';$('pLab').textContent=profile.laboratory||'Не указана';
+ $('pCycle').textContent=profile.cyclePhase||'Не указана';$('pFasting').textContent=profile.fasting||'Не указана';
+ $('avatar').textContent=(profile.name||'П').trim().charAt(0).toUpperCase();
+ $('welcomeText').textContent=profile.name?'Здравствуйте, '+profile.name+'. Здесь собраны ваши анализы и динамика показателей.':'Ваши данные, анализы и динамика показателей в одном месте.';
+}
+function setTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.subtab));}));
+function renderLatest(){
+ const latest=analyses[0];
+ if(!latest){$('latestTitle').textContent='Последний анализ';$('latestMeta').textContent='Пока нет загруженных анализов';$('latestSource').textContent='Ожидание данных';$('latestNotice').textContent='Заполните анкету или выберите файл анализа на главной странице — запись появится здесь.';$('indicatorRows').innerHTML='<tr><td colspan="4">Показатели пока не добавлены</td></tr>';return;}
+ $('latestTitle').textContent=latest.source==='ocr_upload'?'Анализ из загруженного файла':'Анализ по анкете';
+ $('latestMeta').textContent=fmtDate(latest.createdAt)+' · '+(latest.patient?.laboratory||'Лаборатория не указана');
+ $('latestSource').textContent=latest.source==='ocr_upload'?'Загрузка файла':'Анкета';
+ const isDemo=latest.status==='received_demo'||latest.status==='processing_demo';
+ $('latestNotice').textContent=isDemo?'Демонстрационный режим: запись сохранена в браузере. OCR, проверка референсных интервалов и медицинская интерпретация не подключены.':'Данные анализа';
+ const rows=(latest.indicators||[]).filter(x=>x.value!==null&&x.value!==undefined&&x.value!=='');
+ $('indicatorRows').innerHTML=rows.length?rows.map(x=>'<tr><td><strong>'+escapeHtml(x.name||x.id||'Показатель')+'</strong> <span style="color:#81919a">('+escapeHtml(x.latin||'')+')</span></td><td>'+escapeHtml(String(x.value))+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td><span class="status pending">Не оценён</span></td></tr>').join(''):'<tr><td colspan="4">В этой записи пока нет распознанных значений показателей</td></tr>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderHistory(){
+ const filter=$('historyPeriod').value,now=Date.now();
+ const list=analyses.filter(a=>filter==='all'||(filter==='year'&&now-new Date(a.createdAt).getTime()<=365*86400000)||(filter==='month'&&now-new Date(a.createdAt).getTime()<=31*86400000));
+ $('historyCount').textContent=list.length+' '+(list.length===1?'анализ':list.length>=2&&list.length<=4?'анализа':'анализов');
+ $('historyRows').innerHTML=list.length?list.map(a=>'<tr><td>'+fmtDate(a.createdAt)+'</td><td>'+(a.source==='ocr_upload'?'Загруженный файл':'Анкета')+'</td><td>'+escapeHtml(a.fileName||'Ввод показателей')+'</td><td><span class="status pending">Ожидает обработки</span></td><td><button class="link" data-open="'+escapeHtml(a.id)+'">Открыть →</button></td></tr>').join(''):'<tr><td colspan="5">За выбранный период анализов нет</td></tr>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const found=analyses.find(a=>a.id===b.dataset.open);if(!found)return;const reordered=[found,...analyses.filter(a=>a.id!==found.id)];analyses=reordered;setTab('latest');renderLatest();}));
+}
+$('historyPeriod').addEventListener('change',renderHistory);
+renderProfile();renderLatest();renderHistory();
+const params=new URLSearchParams(location.search);
+if(params.has('analysis'))setTab('latest');
+</script>
+</body></html>
