@@ -202,7 +202,7 @@
       <div class="container">
         <div class="section-heading">
           <h2>Разбор ваших анализов</h2>
-          <p>Загрузите файл с результатами, чтобы перейти к следующему шагу.</p>
+          <p>Заполните анкету или сохраните файл лабораторного бланка в демонстрационном режиме.</p>
         </div>
         <div class="analysis-layout">
           <section class="analysis-placeholder" aria-label="Место для анкеты анализа">
@@ -216,7 +216,7 @@
           </section>
           <section class="upload-card">
             <h3>Загрузите результаты</h3>
-            <p>Добавьте файл, чтобы система могла распознать показатели.</p>
+            <p>Добавьте файл для демонстрационного сохранения. Автоматическое распознавание OCR пока не подключено.</p>
             <label class="drop-zone" id="dropZone" for="fileInput">
               <span class="upload-icon" aria-hidden="true">↑</span>
               <strong>Перетащите файл сюда</strong>
@@ -226,7 +226,7 @@
             <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden>
             <div class="file-name" id="fileName" aria-live="polite">Файл не выбран</div>
             <button class="btn btn-primary" id="uploadButton" type="button">Выбрать файл</button>
-            <button class="btn btn-outline" id="sendFileButton" type="button" disabled>Отправить файл на обработку</button>
+            <button class="btn btn-outline" id="sendFileButton" type="button" disabled>Сохранить файл (демо)</button>
             <p id="uploadStatus" role="status" style="margin:10px 0 0;color:#64748b;font-size:13px"></p>
           </section>
         </div>
