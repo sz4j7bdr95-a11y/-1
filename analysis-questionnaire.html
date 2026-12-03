@@ -109,7 +109,7 @@ document.getElementById('next').addEventListener('click',()=>{
  step(2);
 });
 document.getElementById('back').addEventListener('click',()=>step(1));
-form.addEventListener('submit',e=>{
+form.addEventListener('submit',async e=>{
  e.preventDefault();
  const error=document.getElementById('err2');
  error.classList.remove('show');
@@ -124,14 +124,8 @@ form.addEventListener('submit',e=>{
   return {id:meta?.id||card?.dataset.indicatorId||'',name:meta?.name||'',latin:meta?.short_name_latin||'',value:raw===''?null:Number(raw),unit:card?.querySelector('[data-indicator-unit]')?.value||meta?.canonical_unit||''};
  });
  const entered=values.filter(x=>x.value!==null);
- if(!entered.length){
-  error.textContent='Введите хотя бы один показатель из лабораторного бланка.';
-  error.classList.add('show'); return;
- }
- if(entered.some(x=>!Number.isFinite(x.value))){
-  error.textContent='Проверьте значения показателей: используйте только числа.';
-  error.classList.add('show'); return;
- }
+ if(!entered.length){error.textContent='Введите хотя бы один показатель из лабораторного бланка.';error.classList.add('show');return;}
+ if(entered.some(x=>!Number.isFinite(x.value))){error.textContent='Проверьте значения показателей: используйте только числа.';error.classList.add('show');return;}
  const fd=new FormData(form);
  const patient={
   name:String(fd.get('patientName')||'').trim(),
@@ -143,19 +137,35 @@ form.addEventListener('submit',e=>{
  };
  const record={
   id:'form-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
-  createdAt:new Date().toISOString(),
-  source:'questionnaire',
-  status:'received_demo',
-  patient,
-  indicators:values,
+  createdAt:new Date().toISOString(),source:'questionnaire',status:'received_demo',
+  patient,indicators:values,
   summary:'Анкета получена. Автоматическая медицинская интерпретация ещё не подключена.'
  };
+ const showSuccess=()=>{
+  document.getElementById('formView').style.display='none';
+  const thanks=document.getElementById('thanks');
+  thanks.classList.add('active');
+  thanks.querySelector('p').textContent='Анкета сохранена. Записано показателей: '+entered.length+'.';
+ };
  try{
-  // Встроенная анкета и главная страница должны использовать одно origin-хранилище.
-  // В некоторых настройках браузера доступ из iframe может быть ограничен,
-  // поэтому пробуем обратиться к хранилищу верхнего окна.
-  let storage;
-  try { storage=window.top.localStorage; } catch (_) { storage=window.localStorage; }
+  // Основной путь: передаём запись родительской странице. Она владеет хранилищем
+  // и выполняет навигацию, поэтому iframe не пытается менять адрес верхнего окна.
+  if(window.parent && window.parent!==window){
+   const accepted=await new Promise(resolve=>{
+    let finished=false;
+    const finish=value=>{if(finished)return;finished=true;window.removeEventListener('message',onReply);clearTimeout(timer);resolve(value);};
+    const onReply=event=>{
+     if(event.source!==window.parent)return;
+     if(event.data&&event.data.type==='LAB1_SAVE_RESULT'&&event.data.id===record.id)finish(!!event.data.ok);
+    };
+    const timer=setTimeout(()=>finish(false),2500);
+    window.addEventListener('message',onReply);
+    window.parent.postMessage({type:'LAB1_SAVE_ANALYSIS',record,patientId:record.id},'*');
+   });
+   if(accepted){showSuccess();return;}
+  }
+  // Резервный путь для открытия анкеты отдельно от главной страницы.
+  const storage=window.localStorage;
   const previousRaw=storage.getItem('lab1_analyses');
   const previous=previousRaw?JSON.parse(previousRaw):[];
   if(!Array.isArray(previous))throw new Error('История анализов имеет неверный формат');
@@ -163,32 +173,14 @@ form.addEventListener('submit',e=>{
   storage.setItem('lab1_analyses',JSON.stringify([record,...previous]));
   const saved=JSON.parse(storage.getItem('lab1_analyses')||'[]');
   if(!Array.isArray(saved)||!saved.some(x=>x.id===record.id))throw new Error('Браузер не подтвердил сохранение записи');
-
-  document.getElementById('formView').style.display='none';
-  const thanks=document.getElementById('thanks');
-  thanks.classList.add('active');
-  thanks.querySelector('p').textContent='Анкета сохранена в этом браузере. Записано показателей: '+entered.length+'.';
-  let link=thanks.querySelector('#openAccount');
-  if(!link){
-   link=document.createElement('a');
-   link.id='openAccount';
-   link.className='primary';
-   link.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:13px 22px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;background:#167c78';
-   link.textContent='Перейти в личный кабинет';
-   thanks.appendChild(link);
-  }
-  let accountUrl;
-  try { accountUrl=new URL('account.html?analysis='+encodeURIComponent(record.id),window.top.location.href).href; }
-  catch (_) { accountUrl=new URL('account.html?analysis='+encodeURIComponent(record.id),window.location.href).href; }
-  link.href=accountUrl;
-  link.target='_top';
-  // Автопереход оставлен как удобство; ссылка остаётся доступной, если браузер его блокирует.
-  setTimeout(()=>{
-   try { window.top.location.assign(accountUrl); }
-   catch (_) { /* Пользователь может перейти по видимой ссылке. */ }
-  },1800);
+  showSuccess();
+  const link=document.createElement('a');
+  link.href='account.html?analysis='+encodeURIComponent(record.id);
+  link.textContent='Перейти в личный кабинет';
+  link.style.cssText='display:inline-block;margin-top:18px;padding:13px 22px;border-radius:12px;background:#167c78;color:white;text-decoration:none;font-weight:700';
+  document.getElementById('thanks').appendChild(link);
  }catch(err){
-  error.textContent='Не удалось сохранить анкету: '+(err?.message||'браузер ограничил доступ к хранилищу')+'. Проверьте, что сайт открыт по HTTPS или через localhost, а не во встроенном просмотрщике.';
+  error.textContent='Не удалось сохранить анкету: '+(err?.message||'браузер ограничил доступ к хранилищу')+'. Обновите страницу и повторите отправку.';
   error.classList.add('show');
  }
 });
