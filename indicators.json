@@ -52,8 +52,8 @@
           "age_min_years": 18,
           "age_max_years": null,
           "sex": "all",
-          "lower": 4.0,
-          "upper": 9.0,
+          "lower": 4,
+          "upper": 9,
           "source_type": "illustrative"
         }
       ],
@@ -997,8 +997,7 @@
           "more_likely": [
             "Относительное снижение возможно из-за увеличения доли других фракций"
           ],
-          "less_likely": [
-          ],
+          "less_likely": [],
           "increase": {
             "more_likely": [],
             "less_likely": []
@@ -1010,6 +1009,219 @@
           "specialty": "Терапевт",
           "priority": "primary",
           "when": "Оценка вместе с абсолютным количеством моноцитов и общим WBC"
+        }
+      ],
+      "conversions": []
+    },
+    {
+      "id": "cbc.eos_abs",
+      "name": "Эозинофилы, абсолютное количество",
+      "short_name_latin": "EOS#",
+      "category": "Лейкоцитарная формула, абсолютные значения",
+      "canonical_unit": "10^9/L",
+      "available_units": [
+        "10^9/L",
+        "10^3/µL"
+      ],
+      "reference_ranges": [
+        {
+          "population": "По референсам лаборатории",
+          "age_min_years": 0,
+          "sex": "all",
+          "lower": null,
+          "upper": null,
+          "source_type": "laboratory_specific",
+          "note": "Использовать интервал из лабораторного бланка"
+        }
+      ],
+      "description": "Абсолютное количество эозинофилов в единице объёма крови. Оценивается вместе с общим числом лейкоцитов и клиническими данными.",
+      "possible_causes": {
+        "decrease": {
+          "more_likely": [
+            "Изолированное снижение обычно неспецифично"
+          ],
+          "less_likely": [
+            "Влияние стрессовой реакции или глюкокортикостероидов"
+          ]
+        },
+        "increase": {
+          "more_likely": [
+            "Аллергические состояния",
+            "Некоторые паразитарные инфекции"
+          ],
+          "less_likely": [
+            "Лекарственные реакции",
+            "Некоторые системные и гематологические заболевания"
+          ]
+        }
+      },
+      "recommended_specialists": [
+        {
+          "specialty": "Терапевт",
+          "priority": "primary",
+          "when": "Первичная оценка в контексте симптомов и всей лейкоцитарной формулы"
+        }
+      ],
+      "conversions": [
+        {
+          "from": "10^3/µL",
+          "to": "10^9/L",
+          "factor": 1,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "id": "cbc.eos_pct",
+      "name": "Эозинофилы, относительное количество",
+      "short_name_latin": "EOS%",
+      "category": "Лейкоцитарная формула, относительные значения",
+      "canonical_unit": "%",
+      "available_units": [
+        "%"
+      ],
+      "reference_ranges": [
+        {
+          "population": "По референсам лаборатории",
+          "age_min_years": 0,
+          "sex": "all",
+          "lower": null,
+          "upper": null,
+          "source_type": "laboratory_specific",
+          "note": "Использовать интервал из лабораторного бланка"
+        }
+      ],
+      "description": "Доля эозинофилов среди всех лейкоцитов. Процент следует оценивать вместе с абсолютным количеством и WBC.",
+      "possible_causes": {
+        "decrease": {
+          "more_likely": [
+            "Относительное снижение возможно при изменении доли других фракций"
+          ],
+          "less_likely": []
+        },
+        "increase": {
+          "more_likely": [
+            "Аллергические состояния",
+            "Некоторые паразитарные инфекции"
+          ],
+          "less_likely": [
+            "Лекарственные реакции",
+            "Некоторые системные заболевания"
+          ]
+        }
+      },
+      "recommended_specialists": [
+        {
+          "specialty": "Терапевт",
+          "priority": "primary",
+          "when": "Оценка вместе с абсолютным количеством эозинофилов и WBC"
+        }
+      ],
+      "conversions": []
+    },
+    {
+      "id": "cbc.baso_abs",
+      "name": "Базофилы, абсолютное количество",
+      "short_name_latin": "BASO#",
+      "category": "Лейкоцитарная формула, абсолютные значения",
+      "canonical_unit": "10^9/L",
+      "available_units": [
+        "10^9/L",
+        "10^3/µL"
+      ],
+      "reference_ranges": [
+        {
+          "population": "По референсам лаборатории",
+          "age_min_years": 0,
+          "sex": "all",
+          "lower": null,
+          "upper": null,
+          "source_type": "laboratory_specific",
+          "note": "Использовать интервал из лабораторного бланка"
+        }
+      ],
+      "description": "Абсолютное количество базофилов в единице объёма крови. Низкие значения часто имеют ограниченное самостоятельное значение.",
+      "possible_causes": {
+        "decrease": {
+          "more_likely": [
+            "Низкие значения могут встречаться у здоровых людей"
+          ],
+          "less_likely": [
+            "Влияние лекарств или физиологических факторов"
+          ]
+        },
+        "increase": {
+          "more_likely": [
+            "Аллергические и воспалительные состояния"
+          ],
+          "less_likely": [
+            "Некоторые миелопролиферативные заболевания"
+          ]
+        }
+      },
+      "recommended_specialists": [
+        {
+          "specialty": "Терапевт",
+          "priority": "primary",
+          "when": "Первичная оценка в контексте всей лейкоцитарной формулы"
+        },
+        {
+          "specialty": "Гематолог",
+          "priority": "additional",
+          "when": "Стойкое необъяснимое повышение или другие изменения общего анализа крови"
+        }
+      ],
+      "conversions": [
+        {
+          "from": "10^3/µL",
+          "to": "10^9/L",
+          "factor": 1,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "id": "cbc.baso_pct",
+      "name": "Базофилы, относительное количество",
+      "short_name_latin": "BASO%",
+      "category": "Лейкоцитарная формула, относительные значения",
+      "canonical_unit": "%",
+      "available_units": [
+        "%"
+      ],
+      "reference_ranges": [
+        {
+          "population": "По референсам лаборатории",
+          "age_min_years": 0,
+          "sex": "all",
+          "lower": null,
+          "upper": null,
+          "source_type": "laboratory_specific",
+          "note": "Использовать интервал из лабораторного бланка"
+        }
+      ],
+      "description": "Доля базофилов среди всех лейкоцитов. Процент следует оценивать вместе с абсолютным количеством и WBC.",
+      "possible_causes": {
+        "decrease": {
+          "more_likely": [
+            "Относительное снижение обычно неспецифично"
+          ],
+          "less_likely": []
+        },
+        "increase": {
+          "more_likely": [
+            "Аллергические и воспалительные состояния"
+          ],
+          "less_likely": [
+            "Некоторые гематологические заболевания"
+          ]
+        }
+      },
+      "recommended_specialists": [
+        {
+          "specialty": "Терапевт",
+          "priority": "primary",
+          "when": "Оценка вместе с абсолютным количеством базофилов и WBC"
         }
       ],
       "conversions": []
