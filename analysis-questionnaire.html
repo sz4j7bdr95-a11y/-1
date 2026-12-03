@@ -142,7 +142,7 @@ form.addEventListener('submit',e=>{
   fasting:String(fd.get('fasting')||'')
  };
  const record={
-  id:'form-'+Date.now(),
+  id:'form-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
   createdAt:new Date().toISOString(),
   source:'questionnaire',
   status:'received_demo',
@@ -151,24 +151,44 @@ form.addEventListener('submit',e=>{
   summary:'Анкета получена. Автоматическая медицинская интерпретация ещё не подключена.'
  };
  try{
-  const previous=JSON.parse(localStorage.getItem('lab1_analyses')||'[]');
-  if(!Array.isArray(previous))throw new Error('Некорректный формат истории анализов');
-  localStorage.setItem('lab1_profile',JSON.stringify(patient));
-  localStorage.setItem('lab1_analyses',JSON.stringify([record,...previous]));
-  const saved=JSON.parse(localStorage.getItem('lab1_analyses')||'[]');
-  if(!saved.some(x=>x.id===record.id))throw new Error('Браузер не подтвердил сохранение записи');
+  // Встроенная анкета и главная страница должны использовать одно origin-хранилище.
+  // В некоторых настройках браузера доступ из iframe может быть ограничен,
+  // поэтому пробуем обратиться к хранилищу верхнего окна.
+  let storage;
+  try { storage=window.top.localStorage; } catch (_) { storage=window.localStorage; }
+  const previousRaw=storage.getItem('lab1_analyses');
+  const previous=previousRaw?JSON.parse(previousRaw):[];
+  if(!Array.isArray(previous))throw new Error('История анализов имеет неверный формат');
+  storage.setItem('lab1_profile',JSON.stringify(patient));
+  storage.setItem('lab1_analyses',JSON.stringify([record,...previous]));
+  const saved=JSON.parse(storage.getItem('lab1_analyses')||'[]');
+  if(!Array.isArray(saved)||!saved.some(x=>x.id===record.id))throw new Error('Браузер не подтвердил сохранение записи');
+
   document.getElementById('formView').style.display='none';
-  document.getElementById('thanks').classList.add('active');
-  document.querySelector('#thanks p').textContent='Сохранено '+entered.length+' показателей. Сейчас откроется личный кабинет.';
+  const thanks=document.getElementById('thanks');
+  thanks.classList.add('active');
+  thanks.querySelector('p').textContent='Анкета сохранена в этом браузере. Записано показателей: '+entered.length+'.';
+  let link=thanks.querySelector('#openAccount');
+  if(!link){
+   link=document.createElement('a');
+   link.id='openAccount';
+   link.className='primary';
+   link.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:13px 22px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;background:#167c78';
+   link.textContent='Перейти в личный кабинет';
+   thanks.appendChild(link);
+  }
+  let accountUrl;
+  try { accountUrl=new URL('account.html?analysis='+encodeURIComponent(record.id),window.top.location.href).href; }
+  catch (_) { accountUrl=new URL('account.html?analysis='+encodeURIComponent(record.id),window.location.href).href; }
+  link.href=accountUrl;
+  link.target='_top';
+  // Автопереход оставлен как удобство; ссылка остаётся доступной, если браузер его блокирует.
   setTimeout(()=>{
-   try{
-    window.top.location.href='account.html?analysis='+encodeURIComponent(record.id);
-   }catch(_){
-    window.location.href='account.html?analysis='+encodeURIComponent(record.id);
-   }
-  },900);
+   try { window.top.location.assign(accountUrl); }
+   catch (_) { /* Пользователь может перейти по видимой ссылке. */ }
+  },1800);
  }catch(err){
-  error.textContent='Не удалось сохранить анкету в браузере: '+(err?.message||'ошибка доступа к хранилищу')+'. Откройте проект через локальный веб-сервер или GitHub Pages и повторите отправку.';
+  error.textContent='Не удалось сохранить анкету: '+(err?.message||'браузер ограничил доступ к хранилищу')+'. Проверьте, что сайт открыт по HTTPS или через localhost, а не во встроенном просмотрщике.';
   error.classList.add('show');
  }
 });
