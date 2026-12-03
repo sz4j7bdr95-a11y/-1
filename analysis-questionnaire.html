@@ -56,11 +56,7 @@ button{border:0;border-radius:11px;min-height:43px;padding:0 18px;font:700 13px 
 </section>
 <section class="step" id="s2">
 <div class="card"><div class="category"><div><h2>Категория О — общий тестовый блок</h2><p>Демонстрационный ввод. Позже список показателей будет подгружаться из JSON.</p></div><span class="badge">ДЕМО</span></div>
-<div class="indicators">
-<div class="indicator"><div><strong>Гемоглобин</strong><small>Пример показателя</small></div><div><label class="caption" for="hb">Результат</label><input id="hb" name="hemoglobin" type="number" step="any" placeholder="—"></div><div><label class="caption" for="hbunit">Единицы</label><input id="hbunit" name="hemoglobinUnit" type="text" value="г/л"></div></div>
-<div class="indicator"><div><strong>Эритроциты</strong><small>Пример показателя</small></div><div><label class="caption" for="rbc">Результат</label><input id="rbc" name="erythrocytes" type="number" step="any" placeholder="—"></div><div><label class="caption" for="rbcunit">Единицы</label><input id="rbcunit" name="erythrocytesUnit" type="text" value="×10¹²/л"></div></div>
-<div class="indicator"><div><strong>Лейкоциты</strong><small>Пример показателя</small></div><div><label class="caption" for="wbc">Результат</label><input id="wbc" name="leukocytes" type="number" step="any" placeholder="—"></div><div><label class="caption" for="wbcunit">Единицы</label><input id="wbcunit" name="leukocytesUnit" type="text" value="×10⁹/л"></div></div>
-</div><p class="hint">Значения можно пока оставить пустыми. Референсные интервалы и автоматическая оценка не используются.</p></div>
+<div class="indicators" id="catalogIndicators"><p class="hint">Загружаем каталог показателей из indicators.json…</p></div><p class="hint">Заполните только те значения, которые указаны в вашем лабораторном бланке. Референсы конкретной лаборатории имеют приоритет.</p></div>
 <div class="error" id="err2">Проверьте заполнение полей.</div><div class="actions"><button class="secondary" type="button" id="back">← Назад</button><button class="primary" type="submit">Отправить анкету →</button></div>
 </section>
 </form>
@@ -72,6 +68,27 @@ button{border:0;border-radius:11px;min-height:43px;padding:0 18px;font:700 13px 
 <script>
 const form=document.getElementById('form');
 const cycle=document.getElementById('cycle');
+let indicatorCatalog=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prettyUnit=u=>({'g/L':'г/л','g/dL':'г/дл','10^12/L':'×10¹²/л','10^6/µL':'×10⁶/мкл','10^9/L':'×10⁹/л','10^3/µL':'×10³/мкл','fL':'фл','pg':'пг','L/L':'л/л','%':'%'}[u]||u);
+async function loadIndicatorCatalog(){
+ const host=document.getElementById('catalogIndicators');
+ try{
+  const response=await fetch('indicators.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.indicators)||!data.indicators.length)throw new Error('Некорректная структура каталога');
+  indicatorCatalog=data.indicators;
+  host.innerHTML=indicatorCatalog.map(ind=>{
+   const units=ind.available_units?.length?ind.available_units:[ind.canonical_unit];
+   const options=units.map(u=>'<option value="'+esc(u)+'" '+(u===ind.canonical_unit?'selected':'')+'>'+esc(prettyUnit(u))+'</option>').join('');
+   return '<div class="indicator" data-indicator-card data-indicator-id="'+esc(ind.id)+'"><div><strong>'+esc(ind.name)+'</strong><small>'+esc(ind.short_name_latin||'')+'</small></div><div><label class="caption" for="v-'+esc(ind.id)+'">Результат</label><input id="v-'+esc(ind.id)+'" data-indicator-value type="number" step="any" inputmode="decimal" placeholder="—"></div><div><label class="caption" for="u-'+esc(ind.id)+'">Единицы</label><select id="u-'+esc(ind.id)+'" data-indicator-unit>'+options+'</select></div></div>';
+  }).join('');
+ }catch(error){
+  host.innerHTML='<p class="hint">Не удалось загрузить indicators.json. Проверьте, что файл опубликован рядом с этой страницей и откройте сайт через HTTP/HTTPS.</p>';
+ }
+}
+loadIndicatorCatalog();
 document.querySelectorAll('input[name="sex"]').forEach(r=>r.addEventListener('change',()=>{
  const selected=document.querySelector('input[name="sex"]:checked');
  const show=selected&&selected.value==='Женский';
@@ -84,7 +101,7 @@ function step(n){
  document.getElementById('s2').classList.toggle('active',!first);
  document.getElementById('kicker').textContent=first?'Шаг 1 из 2':'Шаг 2 из 2';
  document.getElementById('title').textContent=first?'Информация о пациенте':'Показатели анализа';
- document.getElementById('intro').textContent=first?'Заполните основные данные — они помогут корректно учитывать особенности лабораторных показателей.':'Введите значения из лабораторного бланка. Это демонстрационная категория; список показателей будет подключён отдельно.';
+ document.getElementById('intro').textContent=first?'Заполните основные данные — они помогут корректно учитывать особенности лабораторных показателей.':'Введите значения из лабораторного бланка. Список полей загружается из общего справочника показателей.';
  document.getElementById('p2').classList.toggle('on',!first);
  document.querySelectorAll('.error').forEach(e=>e.classList.remove('show'));
 }
@@ -97,6 +114,7 @@ document.getElementById('next').addEventListener('click',()=>{
 document.getElementById('back').addEventListener('click',()=>step(1));
 form.addEventListener('submit',e=>{
  e.preventDefault();
+ if(!indicatorCatalog.length){document.getElementById('err2').textContent='Каталог показателей ещё не загружен. Обновите страницу и попробуйте снова.';document.getElementById('err2').classList.add('show');return;}
  const fd = new FormData(form);
  const patient = {
    name: String(fd.get('patientName') || '').trim(),
@@ -106,11 +124,18 @@ form.addEventListener('submit',e=>{
    cyclePhase: String(fd.get('cyclePhase') || ''),
    fasting: String(fd.get('fasting') || '')
  };
- const values = [
-   { id:'cbc.hgb', name:'Гемоглобин', latin:'HGB', value: fd.get('hemoglobin') ? Number(fd.get('hemoglobin')) : null, unit: String(fd.get('hemoglobinUnit') || 'г/л') },
-   { id:'cbc.rbc', name:'Эритроциты', latin:'RBC', value: fd.get('erythrocytes') ? Number(fd.get('erythrocytes')) : null, unit: String(fd.get('erythrocytesUnit') || '×10¹²/л') },
-   { id:'cbc.wbc', name:'Лейкоциты', latin:'WBC', value: fd.get('leukocytes') ? Number(fd.get('leukocytes')) : null, unit: String(fd.get('leukocytesUnit') || '×10⁹/л') }
- ];
+ const values = Array.from(document.querySelectorAll('[data-indicator-value]')).map(input=>{
+   const card=input.closest('[data-indicator-card]');
+   const meta=indicatorCatalog.find(x=>x.id===card?.dataset.indicatorId);
+   const raw=input.value.trim();
+   return {
+     id:meta?.id||card?.dataset.indicatorId||'',
+     name:meta?.name||'',
+     latin:meta?.short_name_latin||'',
+     value:raw===''?null:Number(raw),
+     unit:card?.querySelector('[data-indicator-unit]')?.value||meta?.canonical_unit||''
+   };
+ });
  localStorage.setItem('lab1_profile', JSON.stringify(patient));
  const records = JSON.parse(localStorage.getItem('lab1_analyses') || '[]');
  const record = {
