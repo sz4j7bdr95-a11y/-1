@@ -410,5 +410,40 @@
       sendFileButton.disabled = !fileName.textContent.startsWith('Выбран файл:');
     });
   </script>
+
+<script>
+/* Приём данных из анкеты внутри iframe: сохранение и переход выполняются главной страницей. */
+(function(){
+ window.addEventListener('message',function(event){
+  const data=event.data;
+  if(!data||data.type!=='LAB1_SAVE_ANALYSIS'||!data.record||!data.record.id)return;
+  // Анкета загружается с того же сайта. Проверяем источник сообщения.
+  if(event.origin!==window.location.origin)return;
+  let ok=false;
+  try{
+   const record=data.record;
+   const previousRaw=window.localStorage.getItem('lab1_analyses');
+   const previous=previousRaw?JSON.parse(previousRaw):[];
+   if(!Array.isArray(previous))throw new Error('Некорректная история анализов');
+   const withoutDuplicate=previous.filter(item=>item&&item.id!==record.id);
+   window.localStorage.setItem('lab1_profile',JSON.stringify(record.patient||{}));
+   window.localStorage.setItem('lab1_analyses',JSON.stringify([record,...withoutDuplicate]));
+   const saved=JSON.parse(window.localStorage.getItem('lab1_analyses')||'[]');
+   ok=Array.isArray(saved)&&saved.some(item=>item&&item.id===record.id);
+  }catch(error){
+   console.error('LAB1: ошибка сохранения анкеты',error);
+  }
+  try{
+   event.source.postMessage({type:'LAB1_SAVE_RESULT',id:data.record.id,ok:ok},event.origin);
+  }catch(error){console.error('LAB1: не удалось подтвердить сохранение',error);}
+  if(ok){
+   const destination='account.html?analysis='+encodeURIComponent(data.record.id);
+   // Короткая пауза позволяет iframe получить подтверждение.
+   setTimeout(function(){window.location.assign(destination);},250);
+  }
+ });
+})();
+</script>
+
 </body>
 </html>
