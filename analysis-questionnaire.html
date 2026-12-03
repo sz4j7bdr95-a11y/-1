@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анкета анализа — Лаборатория 1</title>
+<style>
+:root{--ink:#172b3a;--muted:#647783;--brand:#167c78;--mint:#e8f5f2;--line:#dce8e5}
+*{box-sizing:border-box}body{margin:0;padding:22px;color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;background:transparent}
+.shell{max-width:860px;margin:auto}.kicker{color:var(--brand);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:28px;line-height:1.2;margin:7px 0}.intro{color:var(--muted);margin:0;font-size:13px}
+.progress{display:flex;gap:7px;margin:20px 0}.progress i{height:5px;flex:1;background:#e6eeeb;border-radius:8px}.progress i.on{background:var(--brand)}
+.step{display:none}.step.active{display:block}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:white}
+h2{font-size:17px;margin:0 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{min-width:0}.full{grid-column:1/-1}
+label.caption{display:block;font-size:12px;font-weight:700;color:#435864;margin-bottom:6px}
+input[type=text],input[type=number],select{width:100%;height:43px;padding:0 12px;border:1px solid #d6e2de;border-radius:10px;background:white;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #167c7818}
+.choices{display:flex;flex-wrap:wrap;gap:9px}.choice{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid #d6e2de;border-radius:10px;font-size:13px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--brand);background:var(--mint);color:var(--brand)}
+input[type=radio]{accent-color:var(--brand)}.conditional{display:none}.conditional.visible{display:block}
+.hint,.fine{color:#879691;font-size:11px;margin:6px 0 0}
+.category{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.category p{color:var(--muted);font-size:12px;margin:-10px 0 16px}
+.badge{font-size:10px;font-weight:800;color:var(--brand);background:var(--mint);padding:5px 9px;border-radius:20px}
+.indicators{display:grid;gap:10px}.indicator{display:grid;grid-template-columns:1.2fr .8fr .7fr;gap:10px;align-items:end;padding:12px;border:1px solid #e6eeeb;border-radius:12px;background:#fcfefd}
+.indicator strong{display:block;font-size:13px}.indicator small{font-size:10px;color:#879691}
+.indicator .caption{font-size:10px}.indicator input{height:39px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+button{border:0;border-radius:11px;min-height:43px;padding:0 18px;font:700 13px inherit;cursor:pointer}
+.primary{background:var(--brand);color:white}.secondary{background:white;border:1px solid var(--line);color:#50636d}
+.error{display:none;color:#b94a48;font-size:12px;margin-top:10px}.error.show{display:block}
+.state{display:none;min-height:350px;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px}
+.state.active{display:flex}.state h2{font-size:24px;margin:15px 0 8px}.state p{max-width:400px;color:var(--muted);font-size:13px;margin:0}
+.check{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--brand);font-size:28px}
+.spinner{width:35px;height:35px;border:3px solid #dcece8;border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}
+.track{width:260px;max-width:90%;height:5px;background:#e8f0ed;border-radius:8px;margin-top:22px;overflow:hidden}.track span{display:block;height:100%;width:0;background:var(--brand);animation:load 5s linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes load{to{width:100%}}
+@media(max-width:560px){body{padding:12px}.card{padding:16px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.indicator{grid-template-columns:1fr 1fr}.indicator>div:first-child{grid-column:1/-1}.actions button{flex:1;padding:0 10px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div id="formView">
+<header><div class="kicker" id="kicker">Шаг 1 из 2</div><h1 id="title">Информация о пациенте</h1><p class="intro" id="intro">Заполните основные данные — они помогут корректно учитывать особенности лабораторных показателей.</p><div class="progress"><i class="on" id="p1"></i><i id="p2"></i></div></header>
+<form id="form" novalidate>
+<section class="step active" id="s1">
+<div class="card"><h2>Данные пациента</h2><div class="grid">
+<div class="field full"><label class="caption" for="patientName">Имя</label><input id="patientName" name="patientName" type="text" placeholder="Например, Анна" required></div>
+<div class="field"><label class="caption" for="lab">Лаборатория</label><input id="lab" name="laboratory" type="text" placeholder="Название лаборатории"></div>
+<div class="field"><label class="caption" for="age">Возраст, лет</label><input id="age" name="age" type="number" min="0" max="120" placeholder="Например, 34" required></div>
+<div class="field full"><label class="caption">Пол</label><div class="choices">
+<label class="choice"><input type="radio" name="sex" value="Женский" required> Женский</label><label class="choice"><input type="radio" name="sex" value="Мужской"> Мужской</label><label class="choice"><input type="radio" name="sex" value="Не указан"> Не указывать</label></div></div>
+<div class="field full conditional" id="cycle"><label class="caption" for="phase">Фаза менструального цикла</label><select id="phase" name="cyclePhase"><option value="">Выберите фазу (необязательно)</option><option>Менструальная</option><option>Фолликулярная</option><option>Овуляторная</option><option>Лютеиновая</option><option>Менопауза / цикл отсутствует</option><option>Не знаю</option></select><p class="hint">Поле появляется при выборе женского пола. Заполнять необязательно.</p></div>
+<div class="field full"><label class="caption">Приём пищи перед сдачей анализа</label><div class="choices"><label class="choice"><input type="radio" name="fasting" value="Натощак" required> Натощак</label><label class="choice"><input type="radio" name="fasting" value="Не натощак"> Не натощак</label><label class="choice"><input type="radio" name="fasting" value="Не помню"> Не помню</label></div></div>
+</div></div>
+<div class="error" id="err1">Заполните имя, возраст, пол и отметьте, сдавали ли анализ натощак.</div>
+<div class="actions"><span class="fine">Основные данные обязательны</span><button class="primary" type="button" id="next">Далее →</button></div>
+</section>
+<section class="step" id="s2">
+<div class="card"><div class="category"><div><h2>Категория О — общий тестовый блок</h2><p>Демонстрационный ввод. Позже список показателей будет подгружаться из JSON.</p></div><span class="badge">ДЕМО</span></div>
+<div class="indicators">
+<div class="indicator"><div><strong>Гемоглобин</strong><small>Пример показателя</small></div><div><label class="caption" for="hb">Результат</label><input id="hb" name="hemoglobin" type="number" step="any" placeholder="—"></div><div><label class="caption" for="hbunit">Единицы</label><input id="hbunit" name="hemoglobinUnit" type="text" value="г/л"></div></div>
+<div class="indicator"><div><strong>Эритроциты</strong><small>Пример показателя</small></div><div><label class="caption" for="rbc">Результат</label><input id="rbc" name="erythrocytes" type="number" step="any" placeholder="—"></div><div><label class="caption" for="rbcunit">Единицы</label><input id="rbcunit" name="erythrocytesUnit" type="text" value="×10¹²/л"></div></div>
+<div class="indicator"><div><strong>Лейкоциты</strong><small>Пример показателя</small></div><div><label class="caption" for="wbc">Результат</label><input id="wbc" name="leukocytes" type="number" step="any" placeholder="—"></div><div><label class="caption" for="wbcunit">Единицы</label><input id="wbcunit" name="leukocytesUnit" type="text" value="×10⁹/л"></div></div>
+</div><p class="hint">Значения можно пока оставить пустыми. Референсные интервалы и автоматическая оценка не используются.</p></div>
+<div class="error" id="err2">Проверьте заполнение полей.</div><div class="actions"><button class="secondary" type="button" id="back">← Назад</button><button class="primary" type="submit">Отправить анкету →</button></div>
+</section>
+</form>
+</div>
+<section class="state" id="thanks" aria-live="polite"><div class="check">✓</div><h2>Спасибо, анкета отправлена!</h2><p>Данные анкеты приняты в демонстрационном сценарии. Сейчас подготовим следующий этап.</p></section>
+<section class="state" id="loading" aria-live="polite"><div class="spinner"></div><h2>Подготавливаем данные</h2><p>Пожалуйста, подождите несколько секунд…</p><div class="track"><span></span></div></section>
+<section class="state" id="nextState" aria-live="polite"><div class="check">✓</div><h2>Анкета сохранена</h2><p>Следующий этап обработки будет подключён позже. Результаты анализа пока не отображаются.</p></section>
+</main>
+<script>
+const form=document.getElementById('form');
+const cycle=document.getElementById('cycle');
+document.querySelectorAll('input[name="sex"]').forEach(r=>r.addEventListener('change',()=>{
+ const selected=document.querySelector('input[name="sex"]:checked');
+ const show=selected&&selected.value==='Женский';
+ cycle.classList.toggle('visible',!!show);
+ if(!show)document.getElementById('phase').value='';
+}));
+function step(n){
+ const first=n===1;
+ document.getElementById('s1').classList.toggle('active',first);
+ document.getElementById('s2').classList.toggle('active',!first);
+ document.getElementById('kicker').textContent=first?'Шаг 1 из 2':'Шаг 2 из 2';
+ document.getElementById('title').textContent=first?'Информация о пациенте':'Показатели анализа';
+ document.getElementById('intro').textContent=first?'Заполните основные данные — они помогут корректно учитывать особенности лабораторных показателей.':'Введите значения из лабораторного бланка. Это демонстрационная категория; список показателей будет подключён отдельно.';
+ document.getElementById('p2').classList.toggle('on',!first);
+ document.querySelectorAll('.error').forEach(e=>e.classList.remove('show'));
+}
+document.getElementById('next').addEventListener('click',()=>{
+ const name=document.getElementById('patientName').value.trim(),age=document.getElementById('age').value;
+ const sex=document.querySelector('input[name="sex"]:checked'),fast=document.querySelector('input[name="fasting"]:checked');
+ if(!name||age===''||Number(age)<0||Number(age)>120||!sex||!fast){document.getElementById('err1').classList.add('show');return}
+ step(2);
+});
+document.getElementById('back').addEventListener('click',()=>step(1));
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const fd = new FormData(form);
+ const patient = {
+   name: String(fd.get('patientName') || '').trim(),
+   laboratory: String(fd.get('laboratory') || '').trim(),
+   age: Number(fd.get('age')),
+   sex: String(fd.get('sex') || ''),
+   cyclePhase: String(fd.get('cyclePhase') || ''),
+   fasting: String(fd.get('fasting') || '')
+ };
+ const values = [
+   { id:'cbc.hgb', name:'Гемоглобин', latin:'HGB', value: fd.get('hemoglobin') ? Number(fd.get('hemoglobin')) : null, unit: String(fd.get('hemoglobinUnit') || 'г/л') },
+   { id:'cbc.rbc', name:'Эритроциты', latin:'RBC', value: fd.get('erythrocytes') ? Number(fd.get('erythrocytes')) : null, unit: String(fd.get('erythrocytesUnit') || '×10¹²/л') },
+   { id:'cbc.wbc', name:'Лейкоциты', latin:'WBC', value: fd.get('leukocytes') ? Number(fd.get('leukocytes')) : null, unit: String(fd.get('leukocytesUnit') || '×10⁹/л') }
+ ];
+ localStorage.setItem('lab1_profile', JSON.stringify(patient));
+ const records = JSON.parse(localStorage.getItem('lab1_analyses') || '[]');
+ const record = {
+   id:'form-' + Date.now(),
+   createdAt:new Date().toISOString(),
+   source:'questionnaire',
+   status:'received_demo',
+   patient,
+   indicators:values,
+   summary:'Анкета получена. Автоматическая медицинская интерпретация ещё не подключена.'
+ };
+ records.unshift(record);
+ localStorage.setItem('lab1_analyses', JSON.stringify(records));
+ document.getElementById('formView').style.display='none';
+ document.getElementById('thanks').classList.add('active');
+ setTimeout(()=>{
+  document.getElementById('thanks').classList.remove('active');
+  document.getElementById('loading').classList.add('active');
+  setTimeout(()=>{
+   window.location.href = 'account.html?analysis=' + encodeURIComponent(record.id);
+  },5000);
+ },1200);
+});
+</script>
+</body></html>
