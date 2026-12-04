@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 326" role="img" aria-labelledby="t d">
+<title id="t">Анатомическая иллюстрация человека</title><desc id="d">Верхняя часть тела с полностью видимой головой, шеей, плечами, грудной клеткой и выделенным сердцем</desc>
+<defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9f1e8" stop-opacity=".55"/><stop offset=".5" stop-color="#38b9b0" stop-opacity=".28"/><stop offset="1" stop-color="#087c80" stop-opacity=".55"/></linearGradient><radialGradient id="heart"><stop stop-color="#fff1d9"/><stop offset=".48" stop-color="#ff9a79"/><stop offset="1" stop-color="#e45c58"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<ellipse cx="160" cy="310" rx="118" ry="12" fill="#8ad6cb" opacity=".16"/>
+<path d="M124 92 C112 103 104 117 94 128 C70 139 42 150 26 177 C12 200 16 255 20 307 L300 307 C304 255 308 200 294 177 C278 150 250 139 226 128 C216 117 208 103 196 92Z" fill="url(#body)" stroke="#4dbdb6" stroke-width="3"/>
+<path d="M124 88 C127 107 130 122 160 127 C190 122 193 107 196 88" fill="none" stroke="#a8eee5" stroke-width="8" opacity=".7"/>
+<path d="M127 28 C127 8 193 8 193 28 L193 65 C193 92 179 109 160 109 C141 109 127 92 127 65Z" fill="url(#body)" stroke="#54c5bd" stroke-width="3"/>
+<path d="M137 39 C146 28 174 28 183 39 M137 56 C149 48 171 48 183 56 M145 77 Q160 86 175 77" fill="none" stroke="#baf8ed" stroke-width="2.5" opacity=".8"/>
+<path d="M145 110 L145 143 M175 110 L175 143" stroke="#52c2ba" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#8ce2d8" stroke-width="3" opacity=".9"><path d="M160 139 C110 130 73 153 55 187 C44 210 51 254 62 281"/><path d="M160 139 C210 130 247 153 265 187 C276 210 269 254 258 281"/><path d="M160 148 C113 147 84 171 77 203 C71 232 87 263 104 284"/><path d="M160 148 C207 147 236 171 243 203 C249 232 233 263 216 284"/><path d="M85 188 Q160 216 235 188 M76 225 Q160 253 244 225 M89 260 Q160 283 231 260"/></g>
+<path d="M160 137V290" stroke="#d3fff6" stroke-width="5" opacity=".85"/><path d="M151 143 Q135 177 145 206 M169 143 Q185 177 175 206" fill="none" stroke="#62cfc4" stroke-width="3"/>
+<ellipse cx="180" cy="209" rx="42" ry="49" fill="#ff977c" opacity=".28" filter="url(#glow)"/>
+<path d="M176 176 C160 158 137 174 144 197 C150 218 174 239 183 246 C195 232 217 207 215 188 C213 166 188 163 176 176Z" fill="url(#heart)" stroke="#fff0d9" stroke-width="3"/>
+<path d="M174 176 C169 158 176 150 183 144 M190 176 C197 158 207 159 213 149" fill="none" stroke="#ffd4bc" stroke-width="5" stroke-linecap="round"/>
+<g fill="none" stroke="#c8fff4" stroke-width="2" opacity=".8"><path d="M145 198 Q125 188 116 171 M212 198 Q231 187 240 169 M160 246 Q143 262 140 283 M194 246 Q211 262 215 283"/></g></svg>

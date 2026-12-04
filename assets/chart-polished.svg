@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" role="img" aria-labelledby="t d">
+<title id="t">График лабораторного показателя</title><desc id="d">Плавная линия динамики с выделенным последним значением 2.2 миллимоля на литр</desc>
+<defs><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#55c69c"/><stop offset=".58" stop-color="#d4b86c"/><stop offset="1" stop-color="#08785e"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#74c9aa" stop-opacity=".2"/><stop offset="1" stop-color="#74c9aa" stop-opacity="0"/></linearGradient></defs>
+<g fill="none" stroke="#9fc9bb" stroke-opacity=".35" stroke-width="2"><path d="M38 205H560"/><path d="M38 155H560"/><path d="M38 105H560"/></g>
+<path d="M38 184 C92 199 118 188 160 143 S235 72 286 96 S354 163 405 129 S479 70 516 110 S544 179 560 205 L560 226H38Z" fill="url(#area)"/>
+<path d="M38 184 C92 199 118 188 160 143 S235 72 286 96 S354 163 405 129 S479 70 516 110 S544 179 560 205" fill="none" stroke="url(#line)" stroke-width="13" stroke-linecap="round"/>
+<g fill="#fbf9f2" stroke="#40b88c" stroke-width="8"><circle cx="38" cy="184" r="11"/><circle cx="286" cy="96" r="11"/><circle cx="405" cy="129" r="11"/><circle cx="516" cy="110" r="11"/></g>
+<path d="M560 205V63" stroke="#08785e" stroke-width="7" stroke-linecap="round"/><circle cx="560" cy="205" r="17" fill="#fbf9f2" stroke="#08785e" stroke-width="10"/>
+<rect x="354" y="12" width="220" height="66" rx="18" fill="#e5f3ed"/><text x="464" y="55" text-anchor="middle" fill="#08785e" font-family="Arial,sans-serif" font-size="31" font-weight="700">2.2 mmol/l</text></svg>
