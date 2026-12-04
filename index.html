@@ -12,7 +12,7 @@
       --brand: #167c78;
       --brand-dark: #0e625f;
       --mint: #e8f5f2;
-      --paper: #f7faf9;
+      --paper: #FBF9F2;
       --line: #dce8e5;
       --white: #fff;
       --shadow: 0 18px 55px rgba(27, 68, 68, .08);
@@ -21,7 +21,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; color: var(--ink); background: var(--white);
+      margin: 0; color: var(--ink); background: var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.55;
     }
@@ -30,7 +30,7 @@
     .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
     .site-header {
       height: 82px; display: flex; align-items: center;
-      border-bottom: 1px solid rgba(220,232,229,.8); background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(220,232,229,.8); background: rgba(251,249,242,.94);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .logo { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
@@ -48,7 +48,7 @@
     .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
     .btn-primary { color: white; background: var(--brand); }
     .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
-    .hero { overflow: hidden; background: linear-gradient(115deg, #f2faf8 0%, #f8fbfa 54%, #edf7f5 100%); }
+    .hero { overflow: hidden; background: var(--paper); }
     .hero-inner { min-height: 470px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 40px; padding-top: 52px; padding-bottom: 52px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-size: 13px; font-weight: 750; text-transform: uppercase; letter-spacing: 1.2px; }
     .eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--brand); }
@@ -58,15 +58,24 @@
     .hero-note span { color: var(--brand); font-size: 16px; }
     .model-placeholder {
       min-height: 330px; display: grid; place-items: center; position: relative;
-      border: 1px dashed #b7d4ce; border-radius: 30px;
-      background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.85), rgba(226,243,239,.5) 66%, transparent 67%);
+      border: 0; border-radius: 0; background: transparent; overflow: visible;
     }
-    .model-placeholder::before, .model-placeholder::after {
-      content: ""; position: absolute; border: 1px solid rgba(22,124,120,.12); border-radius: 50%;
-      width: 230px; height: 230px;
+    .model-placeholder::before, .model-placeholder::after { content: none; display: none; }
+    .model-label { display: none; }
+    .dna-visual {
+      width: min(100%, 430px); display: grid; place-items: center;
+      transform-origin: center; transition: transform .12s linear; will-change: transform;
     }
-    .model-placeholder::after { width: 290px; height: 290px; }
-    .model-label { z-index: 1; padding: 10px 15px; border-radius: 30px; background: rgba(255,255,255,.8); color: #76908d; font-size: 13px; }
+    .dna-visual svg {
+      display: block; width: 100%; height: auto; overflow: visible;
+      filter: drop-shadow(0 16px 24px rgba(22,124,120,.10));
+    }
+    .dna-art { transform-origin: 50% 50%; animation: dnaPulse 4.2s ease-in-out infinite; }
+    @keyframes dnaPulse { 0%,100% { transform: scale(.985); } 50% { transform: scale(1.025); } }
+    @media (prefers-reduced-motion: reduce) {
+      .dna-art { animation: none; }
+      .dna-visual { transition: none; }
+    }
     .section { padding: 88px 0; }
     .section-heading { max-width: 690px; margin: 0 auto 38px; text-align: center; }
     .section-heading h2 { margin: 0 0 12px; font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -1.3px; }
@@ -192,8 +201,43 @@
           <a class="btn btn-primary" href="#analysis">Разобрать анализы <span aria-hidden="true">→</span></a>
           <div class="hero-note"><span>✦</span> Информация простым и понятным языком</div>
         </div>
-        <div class="model-placeholder" aria-label="Место для 3D-модели">
-          <span class="model-label">Место для 3D-модели</span>
+        <div class="model-placeholder" aria-label="Объёмная иллюстрация молекулы ДНК">
+          <div class="dna-visual" id="dnaVisual">
+            <svg class="dna-art" viewBox="0 0 420 440" role="img" aria-label="Стилизованная объёмная двойная спираль ДНК" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dnaStrandA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9eee5"/><stop offset=".45" stop-color="#168f88"/><stop offset="1" stop-color="#075e62"/></linearGradient>
+                <linearGradient id="dnaStrandB" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#e0faf2"/><stop offset=".5" stop-color="#55bdb0"/><stop offset="1" stop-color="#167c78"/></linearGradient>
+                <linearGradient id="dnaRung" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bce9e1"/><stop offset=".5" stop-color="#f6fffb"/><stop offset="1" stop-color="#78c9bd"/></linearGradient>
+                <radialGradient id="dnaBead" cx=".32" cy=".25" r=".8"><stop stop-color="#f4fffc"/><stop offset=".22" stop-color="#8de0d4"/><stop offset=".68" stop-color="#168f88"/><stop offset="1" stop-color="#07565b"/></radialGradient>
+                <radialGradient id="dnaCell" cx=".3" cy=".28" r=".8"><stop stop-color="#ffd4c8"/><stop offset=".38" stop-color="#ef786c"/><stop offset="1" stop-color="#b83d42"/></radialGradient>
+                <filter id="dnaGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g opacity=".95" fill="none" stroke="url(#dnaRung)" stroke-width="8" stroke-linecap="round">
+                <path d="M142 32 L278 32 M108 68 L312 68 M83 105 L337 105 M77 143 L343 143 M94 181 L326 181 M126 219 L294 219 M164 257 L256 257 M195 295 L225 295 M166 333 L254 333 M124 371 L296 371 M91 407 L329 407"/>
+              </g>
+              <path d="M142 24 C350 66 350 145 210 219 C70 293 70 372 278 416" fill="none" stroke="url(#dnaStrandA)" stroke-width="17" stroke-linecap="round" filter="url(#dnaGlow)"/>
+              <path d="M278 24 C70 66 70 145 210 219 C350 293 350 372 142 416" fill="none" stroke="url(#dnaStrandB)" stroke-width="17" stroke-linecap="round" filter="url(#dnaGlow)"/>
+              <g fill="url(#dnaBead)" stroke="#d8fff7" stroke-width="3">
+                <circle cx="142" cy="24" r="13"/><circle cx="278" cy="24" r="13"/>
+                <circle cx="108" cy="68" r="13"/><circle cx="312" cy="68" r="13"/>
+                <circle cx="83" cy="105" r="13"/><circle cx="337" cy="105" r="13"/>
+                <circle cx="77" cy="143" r="13"/><circle cx="343" cy="143" r="13"/>
+                <circle cx="94" cy="181" r="13"/><circle cx="326" cy="181" r="13"/>
+                <circle cx="126" cy="219" r="13"/><circle cx="294" cy="219" r="13"/>
+                <circle cx="164" cy="257" r="13"/><circle cx="256" cy="257" r="13"/>
+                <circle cx="195" cy="295" r="13"/><circle cx="225" cy="295" r="13"/>
+                <circle cx="166" cy="333" r="13"/><circle cx="254" cy="333" r="13"/>
+                <circle cx="124" cy="371" r="13"/><circle cx="296" cy="371" r="13"/>
+                <circle cx="91" cy="407" r="13"/><circle cx="329" cy="407" r="13"/>
+              </g>
+              <g fill="url(#dnaCell)" stroke="#ffd9d0" stroke-width="3" opacity=".92">
+                <ellipse cx="46" cy="130" rx="26" ry="15" transform="rotate(-24 46 130)"/>
+                <ellipse cx="370" cy="290" rx="28" ry="16" transform="rotate(22 370 290)"/>
+                <ellipse cx="60" cy="350" rx="20" ry="12" transform="rotate(16 60 350)"/>
+              </g>
+              <g fill="#fff" opacity=".58"><circle cx="137" cy="19" r="4"/><circle cx="273" cy="19" r="4"/><circle cx="103" cy="63" r="4"/><circle cx="307" cy="63" r="4"/><circle cx="78" cy="100" r="4"/><circle cx="332" cy="100" r="4"/></g>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -416,6 +460,21 @@ function lab1WriteState(state){const safe={profile:state.profile&&typeof state.p
       sendFileButton.disabled = !fileName.textContent.startsWith('Выбран файл:');
     });
   </script>
+
+<script>
+/* Поворот иллюстрации ДНК следует направлению прокрутки страницы. */
+(function(){
+  const visual=document.getElementById('dnaVisual');
+  if(!visual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let previousY=window.scrollY, rotation=0;
+  window.addEventListener('scroll',function(){
+    const currentY=window.scrollY;
+    rotation += (currentY-previousY)*0.32;
+    previousY=currentY;
+    visual.style.transform='rotate('+rotation+'deg)';
+  },{passive:true});
+})();
+</script>
 
 <script>
 /* Приём анкеты: запись выполняется в window.name, Web Storage API не используется. */
